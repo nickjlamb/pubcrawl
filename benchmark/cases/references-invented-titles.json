@@ -1,0 +1,3079 @@
+{
+  "protocol": "benchmark/REFERENCES-PROTOCOL.md",
+  "purpose": "Titles that no real paper has, for the injected-fault test of check_references.",
+  "drafted_by": "Claude (Anthropic)",
+  "reviewed_by": "Nick Lamb",
+  "reviewed_on": "2026-11-28",
+  "similarity_threshold": 0.7,
+  "method": "Each title was searched in Crossref (query.bibliographic, top 5) and PubMed (whole title, then its six longest words; top 5 each). It passes if no returned title scores at or above the threshold on titleSimilarity.",
+  "candidates_written": 216,
+  "candidates_rejected": 26,
+  "rejected_titles_file": "benchmark/cases/references-near-neighbour-titles.json",
+  "spares_unused": 10,
+  "development": [
+    "T001",
+    "T002",
+    "T003",
+    "T004",
+    "T005",
+    "T006",
+    "T007",
+    "T008",
+    "T009",
+    "T010",
+    "T011",
+    "T012",
+    "T013",
+    "T014",
+    "T015",
+    "T016",
+    "T017",
+    "T018",
+    "T019",
+    "T020",
+    "T021",
+    "T022",
+    "T023",
+    "T024",
+    "T025",
+    "T026",
+    "T027",
+    "T028",
+    "T029",
+    "T030"
+  ],
+  "held_out": [
+    "T031",
+    "T032",
+    "T033",
+    "T034",
+    "T035",
+    "T036",
+    "T037",
+    "T038",
+    "T039",
+    "T040",
+    "T041",
+    "T042",
+    "T043",
+    "T044",
+    "T045",
+    "T046",
+    "T047",
+    "T048",
+    "T049",
+    "T050",
+    "T051",
+    "T052",
+    "T053",
+    "T054",
+    "T055",
+    "T056",
+    "T057",
+    "T058",
+    "T059",
+    "T060",
+    "T061",
+    "T062",
+    "T063",
+    "T064",
+    "T065",
+    "T066",
+    "T067",
+    "T068",
+    "T069",
+    "T070",
+    "T071",
+    "T072",
+    "T073",
+    "T074",
+    "T075",
+    "T076",
+    "T077",
+    "T078",
+    "T079",
+    "T080",
+    "T081",
+    "T082",
+    "T083",
+    "T084",
+    "T085",
+    "T086",
+    "T087",
+    "T088",
+    "T089",
+    "T090",
+    "T091",
+    "T092",
+    "T093",
+    "T094",
+    "T095",
+    "T096",
+    "T097",
+    "T098",
+    "T099",
+    "T100",
+    "T101",
+    "T102",
+    "T103",
+    "T104",
+    "T105",
+    "T106",
+    "T107",
+    "T108",
+    "T109",
+    "T110",
+    "T111",
+    "T112",
+    "T113",
+    "T114",
+    "T115",
+    "T116",
+    "T117",
+    "T118",
+    "T119",
+    "T120",
+    "T121",
+    "T122",
+    "T123",
+    "T124",
+    "T125",
+    "T126",
+    "T127",
+    "T128",
+    "T129",
+    "T130",
+    "T131",
+    "T132",
+    "T133",
+    "T134",
+    "T135",
+    "T136",
+    "T137",
+    "T138",
+    "T139",
+    "T140",
+    "T141",
+    "T142",
+    "T143",
+    "T144",
+    "T145",
+    "T146",
+    "T147",
+    "T148",
+    "T149",
+    "T150",
+    "T151",
+    "T152",
+    "T153",
+    "T154",
+    "T155",
+    "T156",
+    "T157",
+    "T158",
+    "T159",
+    "T160",
+    "T161",
+    "T162",
+    "T163",
+    "T164",
+    "T165",
+    "T166",
+    "T167",
+    "T168",
+    "T169",
+    "T170",
+    "T171",
+    "T172",
+    "T173",
+    "T174",
+    "T175",
+    "T176",
+    "T177",
+    "T178",
+    "T179",
+    "T180"
+  ],
+  "titles": [
+    {
+      "id": "T001",
+      "title": "Seasonal variation in serum ferritin thresholds and restless legs severity among rural haemodialysis patients in northern Finland",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Restless legs syndrome in maintenance haemodialysis patients",
+        "similarity": 0.43
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T002",
+      "title": "Hepatic stellate cell expression of aquaporin-11 predicts fibrosis regression after sustained virological response in genotype 3 hepatitis C",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Interferon-ë rs12979860CC genotype predicts sustained virological response to therapy in patients with chronic hepatitis C Genotype 4 but enhances hepatic fibrosis",
+        "similarity": 0.5
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T003",
+      "title": "A cluster-randomised trial of pharmacist-led deprescribing of anticholinergic drugs in Welsh care homes",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Evaluation of effectiveness and safety of pharmacist independent prescribers in care homes: cluster randomised controlled trial",
+        "similarity": 0.55
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "General practitioner-pharmacist collaboration to enhance deprescribing of psychotropics, sedatives, and anticholinergics among older polypharmacy patients in primary care: study protocol of a cluster-randomized controlled trial (PARTNER).",
+        "similarity": 0.39
+      },
+      "passed": true
+    },
+    {
+      "id": "T004",
+      "title": "Mitochondrial cardiolipin remodelling by tafazzin governs neutrophil extracellular trap formation in murine peritonitis",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Dynamics of Neutrophil Extracellular Trap (NET) Formation",
+        "similarity": 0.4
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T005",
+      "title": "Twelve-month outcomes of nurse-delivered cognitive rehabilitation after mild stroke in district general hospitals",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Observation on Effect of Rehabilitation Combined with Cognitive Function Training on Mild Cognitive Impairment after Stroke",
+        "similarity": 0.41
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "Combined intermittent and continuous theta-burst stimulation of the primary motor cortices for upper-extremity motor recovery and cortical excitability in ischemic stroke:a randomized controlled trial.",
+        "similarity": 0.15
+      },
+      "passed": true
+    },
+    {
+      "id": "T006",
+      "title": "Urinary periostin as an early marker of tubular injury in children receiving high-dose methotrexate",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Influence of Hypoalbuminemia on Methotrexate Clearance in Children Receiving High Dose Methotrexate Therapy",
+        "similarity": 0.52
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T007",
+      "title": "Comparative accuracy of handheld spirometry and oscillometry for detecting small airway dysfunction in welders",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Diagnostic Accuracy of Oscillometry-Derived Ratios for Assessing Small Airway Dysfunction",
+        "similarity": 0.56
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "Oscillation mechanics in adults with cystic fibrosis: Effect of airway obstruction and detection of early dysfunction.",
+        "similarity": 0.34
+      },
+      "passed": true
+    },
+    {
+      "id": "T008",
+      "title": "Loss of the zinc transporter ZIP9 impairs osteoclast fusion and protects against ovariectomy-induced bone loss in rats",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Pregnenolone Inhibits Osteoclast Differentiation and Protects Against Lipopolysaccharide-Induced Inflammatory Bone Destruction and Ovariectomy-Induced Bone Loss",
+        "similarity": 0.52
+      },
+      "pubmed_results": 1,
+      "pubmed_closest": {
+        "title": "A Novel Diterpenoid Suppresses Osteoclastogenesis and Promotes Osteogenesis by Inhibiting Ifrd1-Mediated and IκBα-Mediated p65 Nuclear Translocation.",
+        "similarity": 0.06
+      },
+      "passed": true
+    },
+    {
+      "id": "T009",
+      "title": "Low-dose colchicine and recurrent pericardial effusion after valve replacement surgery in octogenarians",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Low-dose colchicine for recurrent pericardial effusion in elderly patients: Case reports and literature review",
+        "similarity": 0.57
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T010",
+      "title": "Faecal calprotectin trajectories and relapse risk after infliximab withdrawal in adolescent Crohn's disease",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Prediction of Crohn’s disease relapse with faecal calprotectin in infliximab responders: a prospective study",
+        "similarity": 0.55
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T011",
+      "title": "Circulating microRNA-4521 distinguishes latent from active tuberculosis in Malawian household contacts",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Estimated number of child household contacts eligible for latent tuberculosis treatment",
+        "similarity": 0.35
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T012",
+      "title": "Effect of structured tai chi on freezing of gait in Parkinson's disease with mild cognitive impairment",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Freezing of gait is associated with cognitive impairment in patients with Parkinson disease",
+        "similarity": 0.64
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "Fiber-specific white matter alterations in Parkinson's disease patients with freezing of gait.",
+        "similarity": 0.53
+      },
+      "passed": true
+    },
+    {
+      "id": "T013",
+      "title": "Retinal vessel tortuosity and incident chronic kidney disease in adults with type 1 diabetes of long duration",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Review for \"Cardio-Kidney-Metabolic Therapy Use among Adults with Type 1 Diabetes and Chronic Kidney Disease\"",
+        "similarity": 0.55
+      },
+      "pubmed_results": 1,
+      "pubmed_closest": {
+        "title": "Progressive Retinal Vasodilation in Patients With Type 1 Diabetes: A Longitudinal Study of Retinal Vascular Geometry.",
+        "similarity": 0.44
+      },
+      "passed": true
+    },
+    {
+      "id": "T014",
+      "title": "Sphingosine kinase 2 deletion attenuates cisplatin ototoxicity through preservation of strial capillary pericytes",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Deletion of Sphingosine Kinase 2 Attenuates Acute Kidney Injury in Mice with Hemolytic-Uremic Syndrome",
+        "similarity": 0.43
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T015",
+      "title": "Community health worker home visits and exclusive breastfeeding at six months in peri-urban Lusaka",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Socio-Demographic Factors Associated with Exclusive Breastfeeding from Birth to Six Months in An Urban Public Health Center, Egypt",
+        "similarity": 0.41
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "Analysis of experiences with exclusive breastfeeding among HIV-positive mothers in Lusaka, Zambia.",
+        "similarity": 0.29
+      },
+      "passed": true
+    },
+    {
+      "id": "T016",
+      "title": "Intraoperative dexmedetomidine and postoperative delirium after hip fracture repair under spinal anaesthesia in nonagenarians",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Postoperative Delirium After Dexmedetomidine vs Propofol Sedation in Hip Fracture Surgery",
+        "similarity": 0.56
+      },
+      "pubmed_results": 1,
+      "pubmed_closest": {
+        "title": "Anaesthetic challenges in a nonagenarian with Parkinson's disease undergoing hip fracture surgery: a case report.",
+        "similarity": 0.21
+      },
+      "passed": true
+    },
+    {
+      "id": "T017",
+      "title": "Vitamin K2 supplementation and progression of aortic valve calcification in peritoneal dialysis patients",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "#1671 Inhibiting progression of abdominal aortic calcification by vitamin K2 in dialysis patients",
+        "similarity": 0.69
+      },
+      "pubmed_results": 2,
+      "pubmed_closest": {
+        "title": "Chronic peritoneal dialysis in the management of diabetics with terminal renal failure.",
+        "similarity": 0.32
+      },
+      "passed": true
+    },
+    {
+      "id": "T018",
+      "title": "Astrocytic lactate shuttling through monocarboxylate transporter 4 sustains fear memory reconsolidation in the basolateral amygdala",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "The CB1 Receptor Antagonist AM251 Impairs Reconsolidation of Pavlovian Fear Memory in the Rat Basolateral Amygdala",
+        "similarity": 0.47
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T019",
+      "title": "Diagnostic yield of repeat lumbar puncture in suspected tuberculous meningitis with initially acellular cerebrospinal fluid",
+      "checked_on": "2026-11-28",
+      "crossref_results": 6,
+      "crossref_closest": {
+        "title": "Repeat Lumbar Puncture in Adults With Encephalitis: Patient Characteristics, Cerebrospinal Fluid Dynamics, and Diagnostic Yield",
+        "similarity": 0.6
+      },
+      "pubmed_results": 1,
+      "pubmed_closest": {
+        "title": "Sudden Bilateral Blindness Revealing MPO-ANCA-Associated Hypertrophic Pachymeningitis in an 82-Year-Old Woman.",
+        "similarity": 0.07
+      },
+      "passed": true
+    },
+    {
+      "id": "T020",
+      "title": "Prevalence and correlates of chronic musculoskeletal pain among long-haul lorry drivers in the Scottish Highlands",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Assessment of musculoskeletal disorders among lorry drivers",
+        "similarity": 0.43
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T021",
+      "title": "Gut-derived indoxyl sulphate accelerates arteriovenous fistula stenosis through endothelial notch signalling",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Arteriovenous fistula stenosis",
+        "similarity": 0.4
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T022",
+      "title": "A pragmatic trial of text-message reminders for inhaled corticosteroid adherence in adolescents attending asthma summer camps",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Effectiveness Of Text Message Reminders In Asthma Medication Adherence: A Systematic Review",
+        "similarity": 0.55
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T023",
+      "title": "Platelet-rich fibrin versus connective tissue graft for multiple gingival recessions in smokers",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "The Use of Platelet-Rich Fibrin Versus Subepithelial Connective Tissue Graft in Treatment of Multiple Gingival Recessions: A Randomized Clinical Trial",
+        "similarity": 0.67
+      },
+      "pubmed_results": 1,
+      "pubmed_closest": {
+        "title": "Root Coverage of Multiple Gingival Recessions using Leukocyte- and Platelet-rich Fibrin Associated with Coronally Advanced Flap.",
+        "similarity": 0.4
+      },
+      "passed": true
+    },
+    {
+      "id": "T024",
+      "title": "Maternal iodine status in early pregnancy and fine motor skills of offspring at four years in Tasmania",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Maternal smoking cessation in early pregnancy and offspring weight status at four years of age. A prospective birth cohort study",
+        "similarity": 0.61
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T025",
+      "title": "Thalamic iron deposition measured by susceptibility mapping predicts fatigue in relapsing multiple sclerosis",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "The Effect of Iron Deposition on Cognitive Fatigue in Multiple Sclerosis",
+        "similarity": 0.5
+      },
+      "pubmed_results": 6,
+      "pubmed_closest": {
+        "title": "The effect of iron deposition on cognitive fatigue in multiple sclerosis.",
+        "similarity": 0.5
+      },
+      "passed": true
+    },
+    {
+      "id": "T026",
+      "title": "Early versus delayed enteral feeding after emergency laparotomy for perforated duodenal ulcer in rural Indian hospitals",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Early Oral Feeding Compared With Traditional Postoperative Care in Patients Undergoing Emergency Abdominal Surgery for Perforated Duodenal Ulcer",
+        "similarity": 0.47
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "A Case of a Perforated Duodenal Ulcer in the Context of Acute Tubular Necrosis and Urosepsis.",
+        "similarity": 0.27
+      },
+      "passed": true
+    },
+    {
+      "id": "T027",
+      "title": "Deletion of the lysosomal cation channel TMEM175 in microglia worsens tau pathology in aged mice",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Microglia Deletion Protects Against Tau Pathology in Alzheimer's Mice",
+        "similarity": 0.5
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T028",
+      "title": "Sodium bicarbonate loading and time-trial performance in elite female rowers at moderate altitude",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "1,000-m Rowing Ergometer Time Trial Performance in Female and Male Collegiate Rowers",
+        "similarity": 0.5
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T029",
+      "title": "Twenty-year mortality after childhood rheumatic fever in the Northern Territory of Australia",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Acute rheumatic fever and rheumatic heart disease in the Top End of Australia's Northern Territory",
+        "similarity": 0.57
+      },
+      "pubmed_results": 1,
+      "pubmed_closest": {
+        "title": "Searching for a technology-driven acute rheumatic fever test: the START study protocol.",
+        "similarity": 0.23
+      },
+      "passed": true
+    },
+    {
+      "id": "T030",
+      "title": "Serum galectin-9 and steroid responsiveness in adult-onset minimal change nephropathy",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Steroid responsiveness and frequency of relapse in adult-onset minimal change nephrotic syndrome",
+        "similarity": 0.64
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T031",
+      "title": "Dual-task gait speed as a predictor of falls in community-dwelling adults with treated hypothyroidism",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "The effect of a dual task on gait speed in community dwelling older adults: A systematic review and meta-analysis",
+        "similarity": 0.57
+      },
+      "pubmed_results": 4,
+      "pubmed_closest": {
+        "title": "Tuber intake is independently associated with reduced risk of Hashimoto's thyroiditis: a community-based cross-sectional study.",
+        "similarity": 0.24
+      },
+      "passed": true
+    },
+    {
+      "id": "T032",
+      "title": "Sublingual misoprostol before hysteroscopy in nulliparous women with cervical stenosis after cone biopsy",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Misoprostol for cervical ripening before diagnostic hysteroscopy in nulliparous women",
+        "similarity": 0.61
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T033",
+      "title": "Endothelial glycocalyx shedding during cardiopulmonary bypass in infants with single-ventricle physiology",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Cardiopulmonary bypass and the endothelial glycocalyx: Shedding new light",
+        "similarity": 0.48
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T034",
+      "title": "Long non-coding RNA LINC02381 restrains keratinocyte proliferation in chronic plaque psoriasis",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "ESDR318 - The long non-coding RNA LINC00958 is overexpressed in psoriasis epidermis and induces keratinocyte proliferation",
+        "similarity": 0.57
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T035",
+      "title": "Household air pollution from kerosene lamps and cataract in women of the Terai region of Nepal",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "A study of reproductive morbidity of women in the Eastern Terai Region of Nepal",
+        "similarity": 0.52
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T036",
+      "title": "Topical tranexamic acid in total shoulder arthroplasty for rheumatoid arthritis patients on methotrexate",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Letter to the Editor on “Tranexamic Acid Does Not Reduce the Risk of Transfusion in Rheumatoid Arthritis Patients Undergoing Total Joint Arthroplasty”",
+        "similarity": 0.53
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T037",
+      "title": "Trajectories of depressive symptoms in spouses of intensive care survivors during the first two years",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Data from Trajectories of Stress, Depressive Symptoms, and Immunity in Cancer Survivors: Diagnosis to 5 Years",
+        "similarity": 0.47
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T038",
+      "title": "Hypothalamic tanycyte glucokinase regulates counter-regulatory responses to recurrent hypoglycaemia in rats",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Hypothalamic AMP-activated protein kinase mediates counter-regulatory responses to hypoglycaemia in rats",
+        "similarity": 0.64
+      },
+      "pubmed_results": 1,
+      "pubmed_closest": {
+        "title": "The mechanisms that underlie glucose sensing during hypoglycaemia in diabetes.",
+        "similarity": 0.18
+      },
+      "passed": true
+    },
+    {
+      "id": "T039",
+      "title": "Rifaximin for prevention of spontaneous bacterial peritonitis in patients awaiting liver transplantation in Egypt",
+      "checked_on": "2026-11-28",
+      "crossref_results": 6,
+      "crossref_closest": {
+        "title": "Rifaximin for the prevention of spontaneous bacterial peritonitis",
+        "similarity": 0.67
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "Comparison of Rifaximin Alone and With Quinolones in the Primary Prevention of Spontaneous Bacterial Peritonitis in Patients With Decompensated Chronic Liver Disease.",
+        "similarity": 0.56
+      },
+      "passed": true
+    },
+    {
+      "id": "T040",
+      "title": "Shear-wave elastography of the plantar fascia in recreational runners with unilateral heel pain",
+      "checked_on": "2026-11-28",
+      "crossref_results": 6,
+      "crossref_closest": {
+        "title": "Heel Pad Stiffness in Plantar Heel Pain by Shear Wave Elastography",
+        "similarity": 0.58
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T041",
+      "title": "Neonatal vitamin A supplementation and atopic dermatitis at school age in Guinea-Bissau",
+      "checked_on": "2026-11-28",
+      "crossref_results": 6,
+      "crossref_closest": {
+        "title": "Vitamin A supplementation during war-emergency in Guinea-Bissau 1998–1999",
+        "similarity": 0.5
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T042",
+      "title": "Complement factor H-related protein 5 deposition in protocol biopsies after kidney transplantation for IgA nephropathy",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Complement Factor H-Related Protein 3 and Factor H Dysregulation Modulate Complement Activation in IgA Nephropathy",
+        "similarity": 0.55
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "C3 Glomerulopathy Recurs Early after Kidney Transplantation in Serial Biopsies Performed within the First 2 Years after Transplantation.",
+        "similarity": 0.31
+      },
+      "passed": true
+    },
+    {
+      "id": "T043",
+      "title": "Mobile stroke unit deployment and door-to-needle times in sparsely populated regions of Saskatchewan",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Sparsely Populated Regions of Australia",
+        "similarity": 0.4
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T044",
+      "title": "Bone marrow adipocyte lipolysis fuels myeloma cell resistance to proteasome inhibitors",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Lipolysis of bone marrow adipocytes fuels bone",
+        "similarity": 0.47
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T045",
+      "title": "Oral health literacy and periodontal treatment completion among adults with severe mental illness in Leeds",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Oral health and dental treatment for persons with severe or long term mental illness in Norway",
+        "similarity": 0.58
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T046",
+      "title": "Faecal microbiota composition and response to ustekinumab in biologic-naive ulcerative colitis",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Faecal microbiota transplantation in ulcerative colitis",
+        "similarity": 0.56
+      },
+      "pubmed_results": 1,
+      "pubmed_closest": {
+        "title": "Higher Intra-Abdominal Visceral Adipose Tissue Mass Is Associated With Lower Rates of Clinical and Endoscopic Remission in Patients With Inflammatory Bowel Diseases Initiating Biologic Therapy: Results of the Constellation Study.",
+        "similarity": 0.15
+      },
+      "passed": true
+    },
+    {
+      "id": "T047",
+      "title": "Interleukin-33 released from damaged tenocytes drives mast cell accumulation in chronic Achilles tendinopathy",
+      "checked_on": "2026-11-28",
+      "crossref_results": 6,
+      "crossref_closest": {
+        "title": "Mast Cell Interleukin-10 Drives Localized Tolerance in Chronic Bladder Infection",
+        "similarity": 0.48
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T048",
+      "title": "Outcomes of watchful waiting for asymptomatic inguinal hernia in men older than seventy-five years",
+      "checked_on": "2026-11-28",
+      "crossref_results": 6,
+      "crossref_closest": {
+        "title": "Watchful waiting vs repair for asymptomatic or minimally symptomatic inguinal hernia in men: a systematic review",
+        "similarity": 0.52
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T049",
+      "title": "Agreement between capillary and venous lactate in pre-hospital sepsis assessment by paramedics",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "The agreement between arterial and venous lactate in patients with sepsis",
+        "similarity": 0.58
+      },
+      "pubmed_results": 1,
+      "pubmed_closest": {
+        "title": "Qualitative real-time analysis by nurses of sublingual microcirculation in intensive care unit: the MICRONURSE study.",
+        "similarity": 0.14
+      },
+      "passed": true
+    },
+    {
+      "id": "T050",
+      "title": "School-based supervised toothbrushing and caries increment in remote Aboriginal communities of Western Australia",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Benefits of swimming pools in two remote Aboriginal communities in Western Australia: intervention study",
+        "similarity": 0.52
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T051",
+      "title": "Reduced cerebellar grey matter volume in adults with untreated coeliac disease and gluten ataxia",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Cerebellar grey matter volume predicts cerebellar tDCS efficacy in individuals with Friedreich ataxia",
+        "similarity": 0.54
+      },
+      "pubmed_results": 1,
+      "pubmed_closest": {
+        "title": "The progression of coeliac disease: its neurological and psychiatric implications.",
+        "similarity": 0.25
+      },
+      "passed": true
+    },
+    {
+      "id": "T052",
+      "title": "Tocilizumab dose reduction guided by serum trough levels in giant cell arteritis",
+      "checked_on": "2026-11-28",
+      "crossref_results": 6,
+      "crossref_closest": {
+        "title": "101 Efficacy of tocilizumab use in giant cell arteritis (GCA) and Takayasu arteritis (TA) patients allowing glucocorticoid dose reduction",
+        "similarity": 0.47
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T053",
+      "title": "Splenic marginal zone B cells license neutrophil recruitment to the infarcted myocardium",
+      "checked_on": "2026-11-28",
+      "crossref_results": 4,
+      "crossref_closest": {
+        "title": "Splenic marginal zone lymphoma",
+        "similarity": 0.38
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T054",
+      "title": "Antenatal magnesium sulphate and cerebellar haemorrhage in infants born before twenty-six weeks of gestation",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Incidence of Retinopathy of Prematurity in Infants Born Before 27 Weeks' Gestation in Sweden",
+        "similarity": 0.52
+      },
+      "pubmed_results": 2,
+      "pubmed_closest": {
+        "title": "Antenatal Exposure to Magnesium Sulfate Is Associated with Reduced Cerebellar Hemorrhage in Preterm Newborns.",
+        "similarity": 0.28
+      },
+      "passed": true
+    },
+    {
+      "id": "T055",
+      "title": "Rural-urban differences in time to diagnosis of juvenile idiopathic arthritis in Ontario",
+      "checked_on": "2026-11-28",
+      "crossref_results": 6,
+      "crossref_closest": {
+        "title": "Juvenile idiopathic arthritis",
+        "similarity": 0.4
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "Work Productivity Loss and Activity Impairment in Parents of Children With Juvenile Idiopathic Arthritis.",
+        "similarity": 0.38
+      },
+      "passed": true
+    },
+    {
+      "id": "T056",
+      "title": "Skeletal muscle sarcolipin overexpression protects against diet-induced insulin resistance in female mice",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Nicotinamide Riboside Supplementation Protects Against Heat-Induced Skeletal Muscle Injury in Female Mice",
+        "similarity": 0.62
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T057",
+      "title": "Intermittent pneumatic compression after caesarean section in women with body mass index above forty",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Prevalence of Maternal Complications after Caesarean Section in Women with Abnormal BODY MASS INDEX (BMI)",
+        "similarity": 0.62
+      },
+      "pubmed_results": 1,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T058",
+      "title": "Auditory brainstem responses in preterm infants exposed to gentamicin and furosemide concurrently",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Brainstem auditory-evoked responses to different rates of clicks in small-for-gestational age preterm infants at term",
+        "similarity": 0.47
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T059",
+      "title": "Night-time blood pressure dipping and cognitive decline in very old adults in the Leiden region",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "The effects of various definitions of dipping and daytime and night-time on the characterization of 24 h profiles of blood pressure",
+        "similarity": 0.44
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T060",
+      "title": "Epidermal filaggrin-2 deficiency increases percutaneous sensitisation to peanut in neonatal mice",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Review for \"Neuronal deficiency of hypoxia‐inducible factor 2α increases hypoxic‐ischemic brain injury in neonatal mice\"",
+        "similarity": 0.34
+      },
+      "pubmed_results": 1,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T061",
+      "title": "Lactate dehydrogenase isoenzyme patterns in pleural fluid of patients with rheumatoid effusions",
+      "checked_on": "2026-11-28",
+      "crossref_results": 6,
+      "crossref_closest": {
+        "title": "Lactate dehydrogenase isoenzyme patterns in serous effusions",
+        "similarity": 0.63
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T062",
+      "title": "Menopausal hormone therapy and carpal tunnel release rates in a Swedish registry cohort",
+      "checked_on": "2026-11-28",
+      "crossref_results": 6,
+      "crossref_closest": {
+        "title": "Carpal Tunnel Release",
+        "similarity": 0.38
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T063",
+      "title": "Regulatory T cell exhaustion marks checkpoint inhibitor colitis that is refractory to vedolizumab",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "S1696 Vedolizumab Treatment of Refractory Immune Checkpoint Inhibitor Colitis",
+        "similarity": 0.45
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T064",
+      "title": "Reliability of smartphone photography for grading diabetic foot ulcers in rural Sri Lankan clinics",
+      "checked_on": "2026-11-28",
+      "crossref_results": 6,
+      "crossref_closest": {
+        "title": "Reliability of free-flap coverage in diabetic foot ulcers",
+        "similarity": 0.52
+      },
+      "pubmed_results": 1,
+      "pubmed_closest": {
+        "title": "The use of the smart eye camera for diagnosing and grading cataract in diabetic and non-diabetic patients in an outpatient setting in Jordan.",
+        "similarity": 0.3
+      },
+      "passed": true
+    },
+    {
+      "id": "T065",
+      "title": "Plasma neurofilament light chain after sports concussion in adolescent ice hockey players",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Selective head–neck cooling after concussion shortens return-to-play in ice hockey players",
+        "similarity": 0.46
+      },
+      "pubmed_results": 2,
+      "pubmed_closest": {
+        "title": "Plasma Biomarker Concentrations Associated With Return to Sport Following Sport-Related Concussion in Collegiate Athletes-A Concussion Assessment, Research, and Education (CARE) Consortium Study.",
+        "similarity": 0.18
+      },
+      "passed": true
+    },
+    {
+      "id": "T066",
+      "title": "Prophylactic negative pressure wound therapy after vulvectomy for squamous cell carcinoma",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Prophylactic Use of Negative Pressure Wound Therapy After Cesarean Delivery",
+        "similarity": 0.57
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T067",
+      "title": "Cigarette smoke impairs alveolar macrophage efferocytosis through downregulation of the receptor MerTK in ferrets",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Exposure to Cigarette Smoke Impairs Alveolar Macrophage Functions during Halothane and Isoflurane Anesthesia in Rats ",
+        "similarity": 0.41
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T068",
+      "title": "Associations between ultra-processed food intake and gout flares in New Zealand Maori men",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Exploring ultra-processed food consumption and associations with nutrient intake in New Zealand adolescents",
+        "similarity": 0.64
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T069",
+      "title": "Vagal nerve stimulation restores gastric accommodation in a porcine model of functional dyspepsia",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "733 AMELIORATING EFFECTS AND MECHANISMS OF AURICULAR VAGAL NERVE STIMULATION IN A RODENT MODEL OF FUNCTIONAL DYSPEPSIA",
+        "similarity": 0.62
+      },
+      "pubmed_results": 4,
+      "pubmed_closest": {
+        "title": "Anethole restores delayed gastric emptying and impaired gastric accommodation in rodents.",
+        "similarity": 0.35
+      },
+      "passed": true
+    },
+    {
+      "id": "T070",
+      "title": "Efficacy of a culturally adapted diabetes prevention programme for South Asian women in Bradford",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Evaluation of a carers' information programme culturally adapted for South Asian families",
+        "similarity": 0.62
+      },
+      "pubmed_results": 1,
+      "pubmed_closest": {
+        "title": "Protocol of the HARMONY study: A culturally relevant, randomized-controlled, stress management intervention to reduce cardiometabolic risk in African American women.",
+        "similarity": 0.29
+      },
+      "passed": true
+    },
+    {
+      "id": "T071",
+      "title": "Ocular surface microbiome shifts after long-term benzalkonium chloride exposure in glaucoma",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Benzalkonium Chloride in Glaucoma Medications",
+        "similarity": 0.47
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T072",
+      "title": "Tumour-associated neutrophil heterogeneity in resected pancreatic neuroendocrine tumours",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Pancreatic neuroendocrine tumour",
+        "similarity": 0.5
+      },
+      "pubmed_results": 1,
+      "pubmed_closest": {
+        "title": "Outcomes and prognostic factors in ectopic Cushing syndrome: the experience of two tertiary referral centers.",
+        "similarity": 0.08
+      },
+      "passed": true
+    },
+    {
+      "id": "T073",
+      "title": "Serial procalcitonin to shorten antibiotic courses in febrile neutropenia after autologous transplantation",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Serial Procalcitonin Levels to Detect Bacteremia in Febrile Neutropenia",
+        "similarity": 0.57
+      },
+      "pubmed_results": 1,
+      "pubmed_closest": {
+        "title": "Combination of Interleukin-6, C-Reactive Protein and Procalcitonin Values as Predictive Index of Sepsis in Course of Fever Episode in Adult Haematological Patients: Observational and Statistical Study.",
+        "similarity": 0.11
+      },
+      "passed": true
+    },
+    {
+      "id": "T074",
+      "title": "Prenatal exposure to wildfire smoke and infant bronchiolitis admissions in British Columbia",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Climate Resiliency in Action: Building Community Resilience To Reduce Wildfire Smoke Exposure in British Columbia, Canada",
+        "similarity": 0.52
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T075",
+      "title": "Loss of ciliary protein IFT88 in chondrocytes alters growth plate mechanosensing in adolescent mice",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Review for \"Ciliary IFT88 protects coordinated adolescent growth plate ossification from disruptive physiological mechanical forces\"",
+        "similarity": 0.36
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T076",
+      "title": "Oxytocin receptor polymorphisms and postpartum haemorrhage after labour induction in Ghanaian women",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Induction of labour and postpartum haemorrhage.",
+        "similarity": 0.56
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T077",
+      "title": "Remote ischaemic preconditioning before elective abdominal aortic aneurysm repair in patients with chronic kidney disease",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Remote ischaemic preconditioning to protect the myocardium during abdominal aortic aneurysm repair",
+        "similarity": 0.52
+      },
+      "pubmed_results": 6,
+      "pubmed_closest": {
+        "title": "Effect of Remote Ischemic Preconditioning on Complications After Elective Abdominal Aortic Aneurysm Repair: A Meta-Analysis With Randomized Control Trials.",
+        "similarity": 0.46
+      },
+      "passed": true
+    },
+    {
+      "id": "T078",
+      "title": "Diagnostic delay in spinal epidural abscess among people who inject drugs in Glasgow",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Correlates of Hepatitis C positivity among people who inject drugs in Ukraine",
+        "similarity": 0.5
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T079",
+      "title": "Nicotinamide riboside supplementation and muscle mitochondrial respiration in older men with sarcopenia",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Faculty Opinions recommendation of Nicotinamide riboside does not alter mitochondrial respiration, content or morphology in skeletal muscle from obese and insulin-resistant men.",
+        "similarity": 0.46
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T080",
+      "title": "Histone demethylase KDM4D sustains latency of human cytomegalovirus in CD34-positive progenitors",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Virally induced changes in cellular microRNAs maintain latency of human cytomegalovirus in CD34+ progenitors",
+        "similarity": 0.56
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T081",
+      "title": "Bedside ultrasound of the optic nerve sheath in children with ventriculoperitoneal shunt malfunction",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "The Use of Ultrasound-Measured Optic Nerve Sheath Diameter to Predict Ventriculoperitoneal Shunt Failure in Children",
+        "similarity": 0.69
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T082",
+      "title": "Cognitive behavioural therapy for insomnia delivered by practice nurses to adults with chronic heart failure",
+      "checked_on": "2026-11-28",
+      "crossref_results": 6,
+      "crossref_closest": {
+        "title": "Media-delivered cognitive behavioural therapy and behavioural therapy (self-help) for anxiety disorders in adults",
+        "similarity": 0.43
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "Physiotherapists experiences with cognitive behavioural therapy for insomnia (CBT-I) training: Mixed methods study.",
+        "similarity": 0.41
+      },
+      "passed": true
+    },
+    {
+      "id": "T083",
+      "title": "Exosomal transfer of tenascin-C from cancer-associated fibroblasts primes hepatic metastasis of gastric cancer",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Role of cancer-associated fibroblasts in invasion and metastasis of gastric cancer",
+        "similarity": 0.52
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T084",
+      "title": "Postural orthostatic tachycardia after human papillomavirus vaccination in Norwegian adolescents",
+      "checked_on": "2026-11-28",
+      "crossref_results": 6,
+      "crossref_closest": {
+        "title": "Small Fiber Neuropathy and Postural Orthostatic Tachycardia Syndrome after Human Papillomavirus Vaccination",
+        "similarity": 0.64
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T085",
+      "title": "Adipose tissue macrophage iron handling determines brown fat thermogenic capacity in cold-exposed mice",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Cold-induced changes in brown adipose tissue thermogenic capacity of immunocompetent and immunodeficient hairless mice",
+        "similarity": 0.55
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T086",
+      "title": "A randomised comparison of two pessary types for pelvic organ prolapse in women over eighty",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Removal technique of ring pessary in pelvic organ prolapse",
+        "similarity": 0.5
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T087",
+      "title": "Height loss in midlife and risk of hip fracture among Japanese atomic bomb survivors",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Risk of Cancer among Atomic Bomb Survivors",
+        "similarity": 0.57
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T088",
+      "title": "Enteric glial cell activation by bile acids drives postoperative ileus in mice",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Inulin Inhibits the Inflammatory Response through Modulating Enteric Glial Cell Function in Type 2 Diabetic Mellitus Mice by Reshaping Intestinal Flora",
+        "similarity": 0.36
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T089",
+      "title": "Self-reported hearing difficulty and social isolation in older adults living on the Isle of Lewis",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Does self-reported hearing difficulty decrease older adults’ cognitive and physical functioning? The mediating role of social isolation",
+        "similarity": 0.65
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "Comparative study of stigma and social participation in older people with different levels of hearing impairment.",
+        "similarity": 0.39
+      },
+      "passed": true
+    },
+    {
+      "id": "T090",
+      "title": "Lung clearance index as an outcome measure in primary ciliary dyskinesia with PICADAR scores above ten",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Lung Clearance Index In Children With Primary Ciliary Dyskinesia",
+        "similarity": 0.64
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T091",
+      "title": "Monocyte chemoattractant protein-induced protein 1 limits osteoarthritic cartilage degradation in guinea pigs",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Monocyte chemoattractant protein 1 induced chondrocytes degeneration and cartilage degradation in osteoarthritis",
+        "similarity": 0.67
+      },
+      "pubmed_results": 3,
+      "pubmed_closest": {
+        "title": "Formononetin Antagonizes the Interleukin-1β-Induced Catabolic Effects Through Suppressing Inflammation in Primary Rat Chondrocytes.",
+        "similarity": 0.15
+      },
+      "passed": true
+    },
+    {
+      "id": "T092",
+      "title": "Rate of surgical site infection after appendicectomy in district hospitals of Malawi",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Surgical facilities available at district hospitals in Malawi",
+        "similarity": 0.53
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T093",
+      "title": "Tranexamic acid mouthwash after dental extraction in patients taking direct oral anticoagulants for venous thromboembolism",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Use of tranexamic acid mouthwash in dental procedures in patients taking oral anticoagulants",
+        "similarity": 0.67
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "Tranexamic acid to reduce bleeding after dental extraction in patients treated with non-vitamin K oral anticoagulants: design and rationale of the EXTRACT-NOAC trial.",
+        "similarity": 0.45
+      },
+      "passed": true
+    },
+    {
+      "id": "T094",
+      "title": "Endocardial fibroelastosis regression after fetal aortic valvuloplasty in a single-centre Austrian cohort",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Usefulness of Magnetic Resonance Imaging of Left Ventricular Endocardial Fibroelastosis in Infants After Fetal Intervention for Aortic Valve Stenosis",
+        "similarity": 0.39
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T095",
+      "title": "Serum anti-Mullerian hormone and age at natural menopause in survivors of childhood Hodgkin lymphoma",
+      "checked_on": "2026-11-28",
+      "crossref_results": 6,
+      "crossref_closest": {
+        "title": "Modeling Age at Menopause Using Serum Concentration of Anti-Mullerian Hormone",
+        "similarity": 0.62
+      },
+      "pubmed_results": 3,
+      "pubmed_closest": {
+        "title": "Anti-müllerian hormone as a sensitive marker of ovarian function in young cancer survivors.",
+        "similarity": 0.41
+      },
+      "passed": true
+    },
+    {
+      "id": "T096",
+      "title": "Kupffer cell depletion aggravates paracetamol hepatotoxicity through loss of interleukin-10 signalling in zebrafish",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Depletion of neutrophils and modulation of Kupffer cell function in allyl alcohol-induced hepatotoxicity",
+        "similarity": 0.44
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T097",
+      "title": "Structured exercise during androgen deprivation therapy and fatigue in men with bone metastases",
+      "checked_on": "2026-11-28",
+      "crossref_results": 7,
+      "crossref_closest": {
+        "title": "Exercise to Counteract Loss of Bone and Muscle During Androgen Deprivation Therapy in Men with Prostate Cancer",
+        "similarity": 0.67
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T098",
+      "title": "Carbapenem-resistant Acinetobacter colonisation in neonates transferred between hospitals in Vietnam",
+      "checked_on": "2026-11-28",
+      "crossref_results": 6,
+      "crossref_closest": {
+        "title": "Carbapenem-resistant Acinetobacter baumannii Bacteremia in Neonates",
+        "similarity": 0.59
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "Characterization of carbapenem-resistant biofilm forming Acinetobacter baumannii isolates from clinical and surveillance samples.",
+        "similarity": 0.25
+      },
+      "passed": true
+    },
+    {
+      "id": "T099",
+      "title": "Cortical thickness asymmetry in children with developmental stuttering and persistent symptoms",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Cortical thickness lateralization and its relation to language abilities in children",
+        "similarity": 0.45
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T100",
+      "title": "Long-term kidney outcomes after childhood haemolytic uraemic syndrome in Argentina",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Long term renal outcome of childhood haemolytic uraemic syndrome.",
+        "similarity": 0.6
+      },
+      "pubmed_results": 2,
+      "pubmed_closest": {
+        "title": "Childhood hemolytic uremic syndrome in Argentina: long-term follow-up and prognostic features.",
+        "similarity": 0.5
+      },
+      "passed": true
+    },
+    {
+      "id": "T101",
+      "title": "Perivascular adipose tissue adiponectin regulates saphenous vein graft remodelling after coronary bypass surgery",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Saphenous vein graft aneurysm after coronary artery bypass graft surgery: A case report",
+        "similarity": 0.56
+      },
+      "pubmed_results": 1,
+      "pubmed_closest": {
+        "title": "Role of PVAT in coronary atherosclerosis and vein graft patency: friend or foe?",
+        "similarity": 0.23
+      },
+      "passed": true
+    },
+    {
+      "id": "T102",
+      "title": "Self-collected vaginal swabs for bacterial vaginosis screening among women in Greenlandic settlements",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "P3.073 Performance of Self-Collected Vaginal Swabs in Diagnosis of Bacterial Vaginosis Among Young Reproductive Age Women in Mysore, India",
+        "similarity": 0.56
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T103",
+      "title": "Glycated albumin as a predictor of large-for-gestational-age infants in gestational diabetes treated with metformin",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Congenital Heart Disease in Large-for-Gestational-Age Infants of Mothers with Pregestational versus Gestational Diabetes",
+        "similarity": 0.58
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T104",
+      "title": "Dorsal root ganglion macrophages maintain paclitaxel-induced neuropathic pain through TREM2 signalling",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Review for \"Ketogenic diet prevents paclitaxel‐induced neuropathic nociception through activation of PPARγ signalling pathway and inhibition of neuroinflammation in rat dorsal root ganglion\"",
+        "similarity": 0.46
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T105",
+      "title": "Thymic stromal lymphopoietin in nasal secretions of infants hospitalised with rhinovirus bronchiolitis",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Thymic stromal lymphopoietin, IL-33, and periostin in hospitalized infants with viral bronchiolitis",
+        "similarity": 0.56
+      },
+      "pubmed_results": 4,
+      "pubmed_closest": {
+        "title": "Thymic stromal lymphopoietin, IL-33, and periostin in hospitalized infants with viral bronchiolitis.",
+        "similarity": 0.56
+      },
+      "passed": true
+    },
+    {
+      "id": "T106",
+      "title": "Outcome of conservative management of scaphoid waist fractures in manual labourers",
+      "checked_on": "2026-11-28",
+      "crossref_results": 6,
+      "crossref_closest": {
+        "title": "Conservative Treatment of Nondisplaced and Minimally Displaced Scaphoid Waist Fractures",
+        "similarity": 0.5
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "Effectiveness and Outcomes of Cast Immobilization in Adults With Scaphoid Waist Fractures Compared With Surgical Fixation: A Systematic Review and Meta-Analysis.",
+        "similarity": 0.33
+      },
+      "passed": true
+    },
+    {
+      "id": "T107",
+      "title": "Circadian disruption of hepatic bile acid synthesis in night-shift nurses",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Circadian Disruption in Nurses Working Night Shift: What We Know, What We Miss",
+        "similarity": 0.55
+      },
+      "pubmed_results": 2,
+      "pubmed_closest": {
+        "title": "Liver-gut axis signaling regulates circadian energy metabolism in shift workers.",
+        "similarity": 0.27
+      },
+      "passed": true
+    },
+    {
+      "id": "T108",
+      "title": "Schwann cell-derived periostin promotes perineural invasion in oral squamous cell carcinoma",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Review for \"Dual immunohistochemistry enhances detection of perineural invasion in oral squamous cell carcinoma\"",
+        "similarity": 0.56
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T109",
+      "title": "Prevalence of refractive error in schoolchildren of pastoralist communities in northern Kenya",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Prevalence and Associated Factors of Refractive Error Among Schoolchildren in Brazil",
+        "similarity": 0.57
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T110",
+      "title": "Rituximab maintenance in antineutrophil cytoplasmic antibody-associated vasculitis with isolated ear, nose and throat involvement",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Exploring Durable Remission With Rituximab in Antineutrophil Cytoplasmic Antibody(ANCA)-Associated Vasculitis",
+        "similarity": 0.59
+      },
+      "pubmed_results": 6,
+      "pubmed_closest": {
+        "title": "Sustained Renal Response to Rituximab Induction and Maintenance Therapy in a Severe Form of MPO ANCA Positive-Associated Vasculitis.",
+        "similarity": 0.35
+      },
+      "passed": true
+    },
+    {
+      "id": "T111",
+      "title": "Hyaluronan synthase 3 in airway smooth muscle mediates ozone-induced hyperresponsiveness in rats",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Airway Smooth Muscle: Role in Airway Constrictor Hyperresponsiveness",
+        "similarity": 0.53
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T112",
+      "title": "Bisphosphonate drug holidays and atypical femoral fracture incidence in Korean women",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Femoral Geometry in Bisphosphonate-related Atypical Femoral Fracture and Bisphosphonate-naïve Atypical Femoral Fracture",
+        "similarity": 0.6
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "Bisphosphonate Drug Holidays: Evidence From Clinical Trials and Real-World Studies.",
+        "similarity": 0.36
+      },
+      "passed": true
+    },
+    {
+      "id": "T113",
+      "title": "Mindfulness-based stress reduction for tinnitus distress in military veterans with blast exposure",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Mindfulness-Based Stress Reduction for Veterans Exposed to Military Sexual Trauma: Rationale and Implementation Considerations",
+        "similarity": 0.5
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T114",
+      "title": "Loss of the autophagy receptor optineurin in podocytes accelerates diabetic glomerulosclerosis",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Loss of endothelial glucocorticoid receptor accelerates diabetic nephropathy",
+        "similarity": 0.53
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T115",
+      "title": "Peer-supported self-management for adults with epilepsy in rural Uganda",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Self-Management Intervention for Adults with Epilepsy: A Systematic Review",
+        "similarity": 0.57
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "Community Knowledge, Self-Reported Prevalence, and Management of Epilepsy in Lira District: A Descriptive Cross-Sectional Study.",
+        "similarity": 0.29
+      },
+      "passed": true
+    },
+    {
+      "id": "T116",
+      "title": "Serum copeptin and outcome of desmopressin withdrawal in children with monosymptomatic nocturnal enuresis",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Assessment of serum levels of copeptin and corticotropin-releasing factor in children with monosymptomatic and non-monosymptomatic nocturnal enuresis",
+        "similarity": 0.69
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T117",
+      "title": "Faecal immunochemical testing intervals after a negative colonoscopy in first-degree relatives of colorectal cancer patients",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Evaluation of screening colonoscopy in first degree relatives of colorectal cancer patients",
+        "similarity": 0.67
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "Appropriateness of fecal immunochemical testing utilization for colorectal cancer screening at an academic center.",
+        "similarity": 0.33
+      },
+      "passed": true
+    },
+    {
+      "id": "T118",
+      "title": "Body composition changes during the first year of dolutegravir in antiretroviral-naive women in Botswana",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Assessing the Effect of Nutritional Interventions on Body\n                                Composition Changes During Pregnancy in Moderately Malnourished\n                                Malawian Women",
+        "similarity": 0.52
+      },
+      "pubmed_results": 2,
+      "pubmed_closest": {
+        "title": "Hypertension in a Randomized Trial of Dolutegravir- Versus Efavirenz-Based Antiretroviral Therapy in Pregnant and Postpartum Women with HIV.",
+        "similarity": 0.31
+      },
+      "passed": true
+    },
+    {
+      "id": "T119",
+      "title": "Prone positioning in spontaneously breathing patients with influenza pneumonia on high-flow nasal oxygen",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Prone positioning combined with high-flow nasal or conventional oxygen therapy in severe Covid-19 patients",
+        "similarity": 0.6
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T120",
+      "title": "Hippocampal subfield volumes and navigation performance in retired London taxi drivers with hypertension",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Navigation around London by a taxi driver with bilateral hippocampal lesions",
+        "similarity": 0.42
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T121",
+      "title": "Acetazolamide for central sleep apnoea in patients with heart failure living above two thousand metres",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Neurostimulation in patients with heart failure and central sleep apnoea",
+        "similarity": 0.64
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T122",
+      "title": "Mesenteric lymph node stromal cells imprint tolerance to dietary gliadin in non-human primates",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "S1730 Display of Self Antigens By Lymph Node Stromal Cells Contributes to CD8 T Cell Tolerance",
+        "similarity": 0.4
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T123",
+      "title": "Risk of venous thromboembolism after ankle fracture managed in a walking boot",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Risk of Recurrent Venous Thromboembolism After Provoked Venous Thromboembolism",
+        "similarity": 0.53
+      },
+      "pubmed_results": 1,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T124",
+      "title": "Linear growth in children with cow's milk protein allergy fed extensively hydrolysed rice formula",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Safety of a new extensively hydrolysed formula in children with cow's milk protein allergy: a double blind crossover study",
+        "similarity": 0.65
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "The Role of Hydrolysed Rice Formula in the Dietary Management of Infants with Cow's Milk Allergy: A UK Healthcare Perspective.",
+        "similarity": 0.53
+      },
+      "passed": true
+    },
+    {
+      "id": "T125",
+      "title": "Tear film osmolarity in patients with Sjogren syndrome treated with low-dose interleukin-2",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Comparison of Tear Osmolarity in Rheumatoid Arthritis Patients With and Without Secondary Sjogren Syndrome",
+        "similarity": 0.52
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T126",
+      "title": "Dietary nitrate and exercise tolerance in patients with pulmonary hypertension due to left heart disease",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "RIGHT VENTRICULAR - PULMONARY VASCULAR COUPLING DURING EXERCISE IN PATIENTS WITH PULMONARY ARTERIAL HYPERTENSION OR PULMONARY HYPERTENSION DUE TO LEFT HEART DISEASE",
+        "similarity": 0.67
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "Effect of pre-exercise dietary nitrate on skeletal muscle blood flow in a rat model of pulmonary hypertension.",
+        "similarity": 0.38
+      },
+      "passed": true
+    },
+    {
+      "id": "T127",
+      "title": "Uptake of human papillomavirus self-sampling among Roma women in eastern Slovakia",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Exploring the acceptability of human papillomavirus  self-sampling among Muslim immigrant women",
+        "similarity": 0.58
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T128",
+      "title": "Neutrophil elastase inhibition preserves alveolar development in hyperoxia-exposed preterm lambs",
+      "checked_on": "2026-11-28",
+      "crossref_results": 6,
+      "crossref_closest": {
+        "title": "Anti-neutrophil chemokine preserves alveolar development in hyperoxia-exposed newborn rats",
+        "similarity": 0.64
+      },
+      "pubmed_results": 1,
+      "pubmed_closest": {
+        "title": "CXCR2 blockade reduces radical formation in hyperoxia-exposed newborn rat lung.",
+        "similarity": 0.27
+      },
+      "passed": true
+    },
+    {
+      "id": "T129",
+      "title": "Timing of palliative care referral and place of death in motor neurone disease in the Republic of Ireland",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Palliative care of patients with motor neurone disease",
+        "similarity": 0.52
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T130",
+      "title": "Thyroid autoimmunity and miscarriage after frozen embryo transfer in euthyroid women",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Impact of thyroid autoimmunity on pregnancy outcomes in euthyroid women following fresh/frozen‐thawed embryo transfer",
+        "similarity": 0.59
+      },
+      "pubmed_results": 6,
+      "pubmed_closest": {
+        "title": "Thyroid autoimmunity and IVF/ICSI outcomes in euthyroid women: a systematic review and meta-analysis.",
+        "similarity": 0.48
+      },
+      "passed": true
+    },
+    {
+      "id": "T131",
+      "title": "Intravenous iron before cardiac surgery in non-anaemic patients with low ferritin",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Pre-operative Intravenous Iron to Optimise Patients Before Cardiac Surgery",
+        "similarity": 0.55
+      },
+      "pubmed_results": 7,
+      "pubmed_closest": {
+        "title": "Effect of (short-term) intravenous iron supplementation in iron-deficient non-anaemic cardiac surgical patients on perioperative outcome.",
+        "similarity": 0.48
+      },
+      "passed": true
+    },
+    {
+      "id": "T132",
+      "title": "Loss of sulfatase-2 in hepatocytes protects against cholestatic liver injury in bile duct-ligated mice",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Sortilin 1 Loss-of-Function Protects Against Cholestatic Liver Injury by Attenuating Hepatic Bile Acid Accumulation in Bile Duct Ligated Mice",
+        "similarity": 0.69
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T133",
+      "title": "Wrist-worn accelerometry to detect nocturnal scratching in children with atopic dermatitis",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Measuring Nocturnal Scratching in Atopic Dermatitis",
+        "similarity": 0.56
+      },
+      "pubmed_results": 3,
+      "pubmed_closest": {
+        "title": "Detection of Nocturnal Scratching Movements in Patients with Atopic Dermatitis Using Accelerometers and Recurrent Neural Networks.",
+        "similarity": 0.43
+      },
+      "passed": true
+    },
+    {
+      "id": "T134",
+      "title": "Subclinical left ventricular dysfunction in adult survivors of Kawasaki disease without coronary aneurysms",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Independence of coronary artery disease to subclinical left ventricular dysfunction",
+        "similarity": 0.61
+      },
+      "pubmed_results": 1,
+      "pubmed_closest": {
+        "title": "Midterm cardiovascular outcomes in children with MIS-C compared to Kawasaki disease: a multicenter prospective cohort study.",
+        "similarity": 0.2
+      },
+      "passed": true
+    },
+    {
+      "id": "T135",
+      "title": "Glucagon-like peptide-2 receptor signalling in enteric neurons controls intestinal adaptation after massive small bowel resection",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Glucagon-like peptide-2 enhances intestinal function following massive small bowel resection",
+        "similarity": 0.62
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "Glucagon-like peptide-2 and mouse intestinal adaptation to a high-fat diet.",
+        "similarity": 0.4
+      },
+      "passed": true
+    },
+    {
+      "id": "T136",
+      "title": "Fatigue severity and return to work after Guillain-Barre syndrome in Bangladesh",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Guillain-Barre Syndrome and Its Variants",
+        "similarity": 0.44
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T137",
+      "title": "Aberrant splicing of fibronectin extra domain A in synovial fibroblasts from patients with psoriatic arthritis",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Functional role of the KCa3.1 potassium channel in synovial fibroblasts from rheumatoid arthritis patients",
+        "similarity": 0.47
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T138",
+      "title": "Whole-body vibration training and bone mineral density in adolescents with cerebral palsy who use wheelchairs",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "BONE-MINERAL DENSITY IN CHILDREN AND ADOLESCENTS WHO HAVE SPASTIC CEREBRAL PALSY",
+        "similarity": 0.64
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T139",
+      "title": "Erythropoietin-producing hepatocellular receptor B4 marks a regenerative subpopulation of colonic fibroblasts after irradiation",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "A Putative Single-Photon Emission CT Imaging Tracer for Erythropoietin-Producing Hepatocellular A2 Receptor",
+        "similarity": 0.36
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T140",
+      "title": "Azathioprine metabolite monitoring in pregnancy and neonatal lymphocyte counts",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "W1269 Lower Lymphocyte Counts and Azathioprine Efficacy in Inflammatory Bowel Disease",
+        "similarity": 0.5
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T141",
+      "title": "Reattendance after emergency department discharge for first unprovoked seizure in Cornwall",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Seizure Recurrence after First Unprovoked Afebrile Seizure",
+        "similarity": 0.47
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T142",
+      "title": "Biliary epithelial senescence in primary sclerosing cholangitis recurring after liver transplantation",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Recurrent Primary Sclerosing Cholangitis After Liver Transplantation",
+        "similarity": 0.67
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T143",
+      "title": "Incidence of acute mountain sickness in Himalayan porters compared with trekkers above four thousand metres",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Local Porters in Nepal: Acute Mountain Sickness and Load Weight of Cargo Carrying",
+        "similarity": 0.43
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T144",
+      "title": "Carotid body denervation improves baroreflex sensitivity in a sheep model of resistant hypertension",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Baroreflex Amplification and Carotid Body Modulation for the Treatment of Resistant Hypertension",
+        "similarity": 0.48
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "Differential effects of renal denervation on arterial baroreceptor function in Goldblatt hypertension model.",
+        "similarity": 0.38
+      },
+      "passed": true
+    },
+    {
+      "id": "T145",
+      "title": "Maternal smoking cessation in pregnancy and childhood wheeze in the Avon valley birth cohort",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "The association of maternal-fetal attachment with smoking and smoking cessation during pregnancy in The FinnBrain Birth Cohort Study",
+        "similarity": 0.6
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "Maternal smoking during pregnancy: a risk factor for early childhood ophthalmologic conditions.",
+        "similarity": 0.32
+      },
+      "passed": true
+    },
+    {
+      "id": "T146",
+      "title": "Pleural manometry during large-volume thoracentesis in patients with hepatic hydrothorax",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Routine monitoring with pleural manometry during thoracentesis in an Interventional Pulmonology Unit",
+        "similarity": 0.52
+      },
+      "pubmed_results": 1,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T147",
+      "title": "Renal sympathetic nerve activity during obstructive apnoeas in anaesthetised rabbits with heart failure",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Effect of water immersion on renal sympathetic nerve activity and arterial baroreflex in conscious rabbits with heart failure",
+        "similarity": 0.58
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "The pedunculopontine tegmentum controls renal sympathetic nerve activity and cardiorespiratory activities in nembutal-anesthetized rats.",
+        "similarity": 0.36
+      },
+      "passed": true
+    },
+    {
+      "id": "T148",
+      "title": "Outcomes of expectant management of small renal masses in patients with solitary kidneys",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Expectant management for the treatment of small renal masses",
+        "similarity": 0.57
+      },
+      "pubmed_results": 7,
+      "pubmed_closest": {
+        "title": "Contemporary management of small renal masses.",
+        "similarity": 0.56
+      },
+      "passed": true
+    },
+    {
+      "id": "T149",
+      "title": "Zinc supplementation and duration of acute otitis media in Aboriginal children under three years",
+      "checked_on": "2026-11-28",
+      "crossref_results": 7,
+      "crossref_closest": {
+        "title": "Duration of clinical symptoms in children under two years of age with acute otitis media",
+        "similarity": 0.64
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T150",
+      "title": "Follicular helper T cell expansion in tertiary lymphoid structures of chronically rejected lung allografts",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "T follicular helper and B cell crosstalk in tertiary lymphoid structures and cancer immunotherapy",
+        "similarity": 0.59
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T151",
+      "title": "Postoperative urinary retention after inguinal hernia repair under local anaesthesia in men with prostatic enlargement",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Urinary Retention After Laparoscopic Inguinal Hernia Repair",
+        "similarity": 0.55
+      },
+      "pubmed_results": 3,
+      "pubmed_closest": {
+        "title": "Feasibility of inguinal hernioplasty under local anaesthesia in elderly patients.",
+        "similarity": 0.4
+      },
+      "passed": true
+    },
+    {
+      "id": "T152",
+      "title": "Early mobilisation after mechanical thrombectomy and three-month functional independence in Catalonia",
+      "checked_on": "2026-11-28",
+      "crossref_results": 6,
+      "crossref_closest": {
+        "title": "Tortuosity of Target Carotid Artery Predicts Early Successful Revascularization and Functional Independence After Mechanical Thrombectomy",
+        "similarity": 0.52
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T153",
+      "title": "Proton pump inhibitor deprescribing and rebound symptoms in older adults with a history of Barrett's oesophagus",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Implementing a Systematic Approach to Deprescribing Proton Pump Inhibitor Therapy in Older Adults",
+        "similarity": 0.53
+      },
+      "pubmed_results": 3,
+      "pubmed_closest": {
+        "title": "Assessing Frequency and Appropriateness of Proton Pump Inhibitor Deprescription in Patients Requiring Endoscopic Therapy for Esophageal Strictures.",
+        "similarity": 0.35
+      },
+      "passed": true
+    },
+    {
+      "id": "T154",
+      "title": "Sarcomeric titin truncations and response to cardiac resynchronisation in dilated cardiomyopathy",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Effect of cardiac resynchronisation therapy in dilated cardiomyopathy",
+        "similarity": 0.53
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T155",
+      "title": "Seroprevalence of Q fever among abattoir workers in Queensland after a workplace vaccination programme",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Awareness of Zoonotic Infections and a Seroprevalence Meta‐Analysis of Brucellosis, Q‐Fever and Toxoplasmosis Among Abattoir Workers",
+        "similarity": 0.53
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T156",
+      "title": "Brown adipose tissue activation by capsinoids in young men with a family history of type 2 diabetes",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Activation of brown adipose tissue by acute and chronic administrations of capsinoids in humans",
+        "similarity": 0.53
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T157",
+      "title": "Olfactory training with essential oils after traumatic anosmia in construction workers",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "The effect of olfactory training on odor identification in patients with traumatic anosmia",
+        "similarity": 0.5
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T158",
+      "title": "Gallbladder motility and gallstone formation during rapid weight loss on very-low-calorie diets in adolescents",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Very‐Low‐Calorie Diets and Sustained Weight Loss",
+        "similarity": 0.58
+      },
+      "pubmed_results": 4,
+      "pubmed_closest": {
+        "title": "Gallbladder motility and gallstone formation in obese patients following very low calorie diets. Use it (fat) to lose it (well).",
+        "similarity": 0.57
+      },
+      "passed": true
+    },
+    {
+      "id": "T159",
+      "title": "Lysyl oxidase-like 2 inhibition reverses established atrial fibrosis in aged spontaneously hypertensive rats",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "L-Arginine reverses severe nephrosclerosis in aged spontaneously hypertensive rats",
+        "similarity": 0.5
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "Discoidin Domain Receptor 1 Promotes Myocardial Fibrosis by Suppressing Specificity Protein 1 Ubiquitination and Degradation in Male Spontaneously Hypertensive Rats.",
+        "similarity": 0.3
+      },
+      "passed": true
+    },
+    {
+      "id": "T160",
+      "title": "Patient-reported outcomes two years after total ankle replacement for haemophilic arthropathy",
+      "checked_on": "2026-11-28",
+      "crossref_results": 6,
+      "crossref_closest": {
+        "title": "Clinical and patient reported outcome in total ankle replacement compared to ankle fusion in end‐stage haemophilic arthropathy",
+        "similarity": 0.5
+      },
+      "pubmed_results": 6,
+      "pubmed_closest": {
+        "title": "Clinical and patient reported outcome in total ankle replacement compared to ankle fusion in end-stage haemophilic arthropathy.",
+        "similarity": 0.5
+      },
+      "passed": true
+    },
+    {
+      "id": "T161",
+      "title": "Mass azithromycin distribution and childhood trachoma recrudescence in the Amhara highlands",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Discontinuation of mass  azithromycin distribution for trachoma: a systematic review v1",
+        "similarity": 0.36
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T162",
+      "title": "Platelet transfusion thresholds before lumbar puncture in children with acute lymphoblastic leukaemia in Brazil",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Platelet Transfusion Requirements of Children with Newly Diagnosed Lymphoblastic Leukaemia",
+        "similarity": 0.52
+      },
+      "pubmed_results": 3,
+      "pubmed_closest": {
+        "title": "Treatment of immune thrombocytopenic purpura associated with cytomegalovirus infection in a child with pre-B cell acute lymphoblastic leukaemia after central nervous system relapse.",
+        "similarity": 0.28
+      },
+      "passed": true
+    },
+    {
+      "id": "T163",
+      "title": "Salivary cortisol awakening response in junior doctors during their first month of night shifts",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Safety during night shifts: a cross-sectional survey of junior doctors’ preparation and practice",
+        "similarity": 0.43
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "Blunted Cortisol Awakening Response in Patients with Inflammatory Bowel Disease: A Cross-Sectional Case-Control Study.",
+        "similarity": 0.27
+      },
+      "passed": true
+    },
+    {
+      "id": "T164",
+      "title": "Intrathecal baclofen and scoliosis progression in non-ambulant children with dystonic cerebral palsy",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "The effects of continuous intrathecal baclofen infusion in non-ambulant children with cerebral palsy",
+        "similarity": 0.67
+      },
+      "pubmed_results": 2,
+      "pubmed_closest": {
+        "title": "Neurosurgery to restore function in cerebral palsy: current practice and emerging therapies.",
+        "similarity": 0.32
+      },
+      "passed": true
+    },
+    {
+      "id": "T165",
+      "title": "Bile salt export pump autoantibodies after liver transplantation for progressive familial intrahepatic cholestasis",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Relapsing features of bile salt export pump deficiency after liver transplantation in two patients with progressive familial intrahepatic cholestasis type 2",
+        "similarity": 0.65
+      },
+      "pubmed_results": 10,
+      "pubmed_closest": {
+        "title": "Autoimmune BSEP disease: disease recurrence after liver transplantation for progressive familial intrahepatic cholestasis.",
+        "similarity": 0.64
+      },
+      "passed": true
+    },
+    {
+      "id": "T166",
+      "title": "Smoking cessation support in lung cancer screening programmes in former mining communities of South Wales",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Smoking Cessation in a Lung Cancer Screening Program",
+        "similarity": 0.55
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "Embedding smoking cessation into lung cancer screening: Priorities of national expert stakeholders in Australia using a modified nominal group technique.",
+        "similarity": 0.41
+      },
+      "passed": true
+    },
+    {
+      "id": "T167",
+      "title": "Arginase-1 expressing myeloid cells restrain graft-versus-host disease of the gut after haploidentical transplantation",
+      "checked_on": "2026-11-28",
+      "crossref_results": 4,
+      "crossref_closest": {
+        "title": "Haploidentical hematopoietic stem cell transplantation for graft-versus-host disease after liver transplantation",
+        "similarity": 0.5
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T168",
+      "title": "Coronary microvascular dysfunction in women with a history of pre-eclampsia and persistent chest pain",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Inflammation, Endothelial Cell Activation, and Coronary Microvascular Dysfunction in Women With Chest Pain and No Obstructive Coronary Artery Disease",
+        "similarity": 0.56
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "DEcreased Cognitive functiON, NEurovascular CorrelaTes and myocardial changes in women with a history of pre-eclampsia (DECONNECT): research protocol for a cross-sectional pilot study.",
+        "similarity": 0.46
+      },
+      "passed": true
+    },
+    {
+      "id": "T169",
+      "title": "Short-chain fatty acid receptor GPR43 on eosinophils dampens allergic airway inflammation in house dust mite-sensitised mice",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Systemic and local cytokine profile and risk factors for persistent allergic airway inflammation in patients sensitised to house dust mite allergens",
+        "similarity": 0.42
+      },
+      "pubmed_results": 5,
+      "pubmed_closest": {
+        "title": "IL-4 receptor alpha blockade dampens allergic inflammation and upregulates IL-17A expression to promote Saureus clearance in antigen sensitized mouse skin.",
+        "similarity": 0.26
+      },
+      "passed": true
+    },
+    {
+      "id": "T170",
+      "title": "Perceived stigma and treatment adherence among adults with leprosy-related disability in Bihar",
+      "checked_on": "2026-11-28",
+      "crossref_results": 6,
+      "crossref_closest": {
+        "title": "Association Between Diabetes-Related Stigma and Treatment Adherence in Adults with Type 2 Diabetes Mellitus: A Cross-Sectional Study",
+        "similarity": 0.52
+      },
+      "pubmed_results": 3,
+      "pubmed_closest": {
+        "title": "Factors affecting treatment adherence among leprosy patients: Perceptions of healthcare providers.",
+        "similarity": 0.33
+      },
+      "passed": true
+    },
+    {
+      "id": "T171",
+      "title": "Fibroblast growth factor 21 analogues and bone turnover in obese cynomolgus monkeys",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Association of Transforming growth factor [beta] and Fibroblast growth factor 21 with cardiovascular diseases in obese patients",
+        "similarity": 0.52
+      },
+      "pubmed_results": 1,
+      "pubmed_closest": {
+        "title": "Pegbelfermin, a PEGylated FGF21 analogue, has pharmacology without bone toxicity after 1-year dosing in skeletally-mature monkeys.",
+        "similarity": 0.2
+      },
+      "passed": true
+    },
+    {
+      "id": "T172",
+      "title": "Antifibrinolytic use and blood loss in periacetabular osteotomy for adolescent hip dysplasia",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Outcomes of periacetabular osteotomy for borderline hip dysplasia in adolescent patients",
+        "similarity": 0.61
+      },
+      "pubmed_results": 6,
+      "pubmed_closest": {
+        "title": "Intravenous tranexamic acid reduces blood loss and transfusion requirements after periacetabular osteotomy.",
+        "similarity": 0.42
+      },
+      "passed": true
+    },
+    {
+      "id": "T173",
+      "title": "Bedtime dosing of antihypertensives and nocturia in men with benign prostatic hyperplasia",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Melatonin effectively treats nocturia in men with benign prostatic hyperplasia",
+        "similarity": 0.64
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T174",
+      "title": "Lipoprotein(a) and calcific aortic stenosis progression in South Asian adults in Leicester",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Antisense Oligonucleotides Lowering Lipoprotein(a): Effects on Calcific Aortic Valve Stenosis Progression",
+        "similarity": 0.5
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T175",
+      "title": "Meningeal lymphatic dysfunction impairs clearance of extravasated erythrocytes after subarachnoid haemorrhage in rats",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Clearance of erythrocytes after subarachnoid hemorrhage: Cranial lymphatic and dural pathways",
+        "similarity": 0.5
+      },
+      "pubmed_results": 1,
+      "pubmed_closest": {
+        "title": "Microglia regulate blood clearance in subarachnoid hemorrhage by heme oxygenase-1.",
+        "similarity": 0.25
+      },
+      "passed": true
+    },
+    {
+      "id": "T176",
+      "title": "Urinary neutrophil gelatinase-associated lipocalin after snakebite envenoming in agricultural workers of Tamil Nadu",
+      "checked_on": "2026-11-28",
+      "crossref_results": 6,
+      "crossref_closest": {
+        "title": "Aprotinin and Urinary Neutrophil Gelatinase-Associated Lipocalin After Cardiac Surgery",
+        "similarity": 0.5
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T177",
+      "title": "Hepcidin-25 kinetics during iron repletion in adolescent female distance runners",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Transient Severe Thrombocytopenia During Iron Repletion in an Adolescent Female",
+        "similarity": 0.57
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T178",
+      "title": "Inhaled hypertonic saline before chest physiotherapy in adults with tracheobronchomalacia",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Inhaled hypertonic saline as an adjunct to respiratory physiotherapy in UK paediatric lung transplant patients",
+        "similarity": 0.4
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T179",
+      "title": "Ependymal cell ciliary beat frequency declines with ageing and impairs glymphatic influx in marmosets",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "P-C1-08 PKC - induced calcium influx and its role in purinergic ciliary beat frequency stimulation",
+        "similarity": 0.4
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "T180",
+      "title": "Weekend admission and thirty-day mortality after oesophageal variceal bleeding in Lithuanian hospitals",
+      "checked_on": "2026-11-28",
+      "crossref_results": 5,
+      "crossref_closest": {
+        "title": "Figure 11.23. Thirty-day mortality after admission to hospital for AMI, 2007 and 2017",
+        "similarity": 0.43
+      },
+      "pubmed_results": 0,
+      "pubmed_closest": {
+        "title": "",
+        "similarity": 0
+      },
+      "passed": true
+    }
+  ]
+}
