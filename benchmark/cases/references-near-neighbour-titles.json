@@ -2,8 +2,8 @@
   "protocol": "benchmark/REFERENCES-PROTOCOL.md (amendment of 28 November 2026)",
   "purpose": "Invented titles that sit close to a real title: every candidate the absence check rejected. Scored separately from the main list.",
   "drafted_by": "Claude (Anthropic)",
-  "reviewed_by": null,
-  "reviewed_on": null,
+  "reviewed_by": "Nick Lamb",
+  "reviewed_on": "2026-11-28",
   "similarity_threshold": 0.7,
   "candidates_written": 216,
   "development": [
