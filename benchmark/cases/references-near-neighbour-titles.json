@@ -1,0 +1,301 @@
+{
+  "protocol": "benchmark/REFERENCES-PROTOCOL.md (amendment of 28 November 2026)",
+  "purpose": "Invented titles that sit close to a real title: every candidate the absence check rejected. Scored separately from the main list.",
+  "drafted_by": "Claude (Anthropic)",
+  "reviewed_by": null,
+  "reviewed_on": null,
+  "similarity_threshold": 0.7,
+  "candidates_written": 216,
+  "development": [
+    "N001",
+    "N002",
+    "N003",
+    "N004",
+    "N005",
+    "N006",
+    "N007",
+    "N008"
+  ],
+  "held_out": [
+    "N009",
+    "N010",
+    "N011",
+    "N012",
+    "N013",
+    "N014",
+    "N015",
+    "N016",
+    "N017",
+    "N018",
+    "N019",
+    "N020",
+    "N021",
+    "N022",
+    "N023",
+    "N024",
+    "N025",
+    "N026"
+  ],
+  "titles": [
+    {
+      "id": "N001",
+      "title": "Parental shift work, sleep timing and adiposity trajectories in Danish schoolchildren followed from age six to twelve",
+      "checked_on": "2026-11-28",
+      "nearest_real_title": {
+        "source": "crossref",
+        "title": "Sleep and shift work",
+        "similarity": 1
+      }
+    },
+    {
+      "id": "N002",
+      "title": "Perioperative pregabalin and chronic post-thoracotomy pain in patients undergoing lobectomy for bronchiectasis",
+      "checked_on": "2026-11-28",
+      "nearest_real_title": {
+        "source": "crossref",
+        "title": "Pregabalin in Chronic Post-thoracotomy Pain",
+        "similarity": 1
+      }
+    },
+    {
+      "id": "N003",
+      "title": "Corneal nerve fibre loss precedes albuminuria in adolescents with maturity-onset diabetes of the young",
+      "checked_on": "2026-11-28",
+      "nearest_real_title": {
+        "source": "crossref",
+        "title": "Maturity Onset Diabetes in the Young",
+        "similarity": 1
+      }
+    },
+    {
+      "id": "N004",
+      "title": "Hydroxychloroquine and risk of incident atrial fibrillation in systemic lupus erythematosus",
+      "checked_on": "2026-11-28",
+      "nearest_real_title": {
+        "source": "crossref",
+        "title": "Association of Hydroxychloroquine Use With Decreased Incident Atrial Fibrillation in Systemic Lupus Erythematosus",
+        "similarity": 0.75
+      }
+    },
+    {
+      "id": "N005",
+      "title": "A stepped-wedge evaluation of electronic early warning scores on Tanzanian paediatric wards",
+      "checked_on": "2026-11-28",
+      "nearest_real_title": {
+        "source": "crossref",
+        "title": "Paediatric Early Warning Scores",
+        "similarity": 1
+      }
+    },
+    {
+      "id": "N006",
+      "title": "Pulmonary vein isolation versus rate control in heart failure with preserved ejection fraction and persistent atrial fibrillation in the elderly",
+      "checked_on": "2026-11-28",
+      "nearest_real_title": {
+        "source": "crossref",
+        "title": "Atrial Fibrillation In Heart Failure With Preserved Ejection Fraction",
+        "similarity": 1
+      }
+    },
+    {
+      "id": "N007",
+      "title": "Timing of renal replacement therapy in severe leptospirosis with pulmonary haemorrhage",
+      "checked_on": "2026-11-28",
+      "nearest_real_title": {
+        "source": "crossref",
+        "title": "Renal Replacement Therapy, Timing",
+        "similarity": 1
+      }
+    },
+    {
+      "id": "N008",
+      "title": "Prevalence of occult hepatitis B infection among blood donors in the Faroe Islands",
+      "checked_on": "2026-11-28",
+      "nearest_real_title": {
+        "source": "crossref",
+        "title": "The Prevalence of the Hepatitis B Core Antibody and the Occult Hepatitis B Infection Among Voluntary Blood Donors in Chennai, India",
+        "similarity": 0.73
+      }
+    },
+    {
+      "id": "N009",
+      "title": "Azithromycin prophylaxis and macrolide resistance in children with non-cystic fibrosis bronchiectasis in Auckland",
+      "checked_on": "2026-11-28",
+      "nearest_real_title": {
+        "source": "crossref",
+        "title": "Azithromycin in non-cystic-fibrosis bronchiectasis",
+        "similarity": 1
+      }
+    },
+    {
+      "id": "N010",
+      "title": "Serum uromodulin and long-term graft survival after living donor kidney transplantation",
+      "checked_on": "2026-11-28",
+      "nearest_real_title": {
+        "source": "crossref",
+        "title": "Inferior Long-Term Graft Survival of Suboptimal Kidneys After Living Donor Kidney Transplantation",
+        "similarity": 0.72
+      }
+    },
+    {
+      "id": "N011",
+      "title": "Electrical impedance tomography to guide positive end-expiratory pressure in obese patients during laparoscopic surgery",
+      "checked_on": "2026-11-28",
+      "nearest_real_title": {
+        "source": "crossref",
+        "title": "Positive end‐expiratory pressure optimization using electric impedance tomography in morbidly obese patients during laparoscopic gastric bypass surgery",
+        "similarity": 0.73
+      }
+    },
+    {
+      "id": "N012",
+      "title": "Topical timolol for infantile haemangioma of the eyelid in preterm infants",
+      "checked_on": "2026-11-28",
+      "nearest_real_title": {
+        "source": "crossref",
+        "title": "Topical Timolol for Infantile Haemangioma of the Orbit",
+        "similarity": 0.74
+      }
+    },
+    {
+      "id": "N013",
+      "title": "Nurse-led telephone triage and antibiotic prescribing for urinary symptoms in Dutch general practice",
+      "checked_on": "2026-11-28",
+      "nearest_real_title": {
+        "source": "crossref",
+        "title": "Nurse telephone triage in general practice",
+        "similarity": 1
+      }
+    },
+    {
+      "id": "N014",
+      "title": "Decompressive craniectomy for malignant middle cerebral artery infarction in patients older than seventy in Hokkaido",
+      "checked_on": "2026-11-28",
+      "nearest_real_title": {
+        "source": "crossref",
+        "title": "Assessment of outcome following decompressive craniectomy for malignant middle cerebral artery infarction in patients older than 60 years of age",
+        "similarity": 0.73
+      }
+    },
+    {
+      "id": "N015",
+      "title": "Left atrial strain and exercise capacity in adults after repair of tetralogy of Fallot",
+      "checked_on": "2026-11-28",
+      "nearest_real_title": {
+        "source": "crossref",
+        "title": "Atrial Arrhythmias in Adults After Repair of Tetralogy of Fallot",
+        "similarity": 0.73
+      }
+    },
+    {
+      "id": "N016",
+      "title": "Macrophage migration inhibitory factor antagonism reduces endometriotic lesion innervation in baboons",
+      "checked_on": "2026-11-28",
+      "nearest_real_title": {
+        "source": "crossref",
+        "title": "Macrophage Migration Inhibitory Factor",
+        "similarity": 1
+      }
+    },
+    {
+      "id": "N017",
+      "title": "Deep brain stimulation of the pedunculopontine nucleus for gait disturbance in progressive supranuclear palsy",
+      "checked_on": "2026-11-28",
+      "nearest_real_title": {
+        "source": "crossref",
+        "title": "Deep brain stimulation of the pedunculopontine nucleus for treatment of gait and balance disorder in progressive supranuclear palsy: Effects of frequency modulations and clinical outcome",
+        "similarity": 0.72
+      }
+    },
+    {
+      "id": "N018",
+      "title": "Pancreatic stellate cell senescence promotes islet fibrosis in cystic fibrosis-related diabetes",
+      "checked_on": "2026-11-28",
+      "nearest_real_title": {
+        "source": "crossref",
+        "title": "Cystic fibrosis-related diabetes",
+        "similarity": 1
+      }
+    },
+    {
+      "id": "N019",
+      "title": "Antibiotic prophylaxis for manual removal of the placenta in low-resource obstetric units",
+      "checked_on": "2026-11-28",
+      "nearest_real_title": {
+        "source": "crossref",
+        "title": "Manual Removal of Placenta",
+        "similarity": 1
+      }
+    },
+    {
+      "id": "N020",
+      "title": "Community pharmacy point-of-care C-reactive protein testing for lower respiratory tract infection in Northern Ireland",
+      "checked_on": "2026-11-28",
+      "nearest_real_title": {
+        "source": "crossref",
+        "title": "C-reactive protein point of care testing in community pharmacy: Observational study of a Northern Ireland pilot",
+        "similarity": 0.73
+      }
+    },
+    {
+      "id": "N021",
+      "title": "Predictors of persistent opioid use after wisdom tooth extraction in privately insured young adults",
+      "checked_on": "2026-11-28",
+      "nearest_real_title": {
+        "source": "crossref",
+        "title": "Persistent Opioid Use After Wisdom Tooth Extraction",
+        "similarity": 1
+      }
+    },
+    {
+      "id": "N022",
+      "title": "Home-based transcranial direct current stimulation for aphasia in the chronic phase after left hemisphere stroke",
+      "checked_on": "2026-11-28",
+      "nearest_real_title": {
+        "source": "crossref",
+        "title": "TRANSCRANIAL DIRECT CURRENT STIMULATION AFTER STROKE",
+        "similarity": 1
+      }
+    },
+    {
+      "id": "N023",
+      "title": "Elevated synovial fluid calprotectin in culture-negative periprosthetic joint infection of the knee",
+      "checked_on": "2026-11-28",
+      "nearest_real_title": {
+        "source": "crossref",
+        "title": "Culture-Negative Periprosthetic Joint Infection",
+        "similarity": 1
+      }
+    },
+    {
+      "id": "N024",
+      "title": "Cerebrospinal fluid orexin-A in adolescents with idiopathic hypersomnia and long sleep time",
+      "checked_on": "2026-11-28",
+      "nearest_real_title": {
+        "source": "crossref",
+        "title": "Idiopathic Hypersomnia with Long Sleep Time",
+        "similarity": 1
+      }
+    },
+    {
+      "id": "N025",
+      "title": "Paediatric early warning scores and unplanned intensive care transfer in a Nairobi teaching hospital",
+      "checked_on": "2026-11-28",
+      "nearest_real_title": {
+        "source": "crossref",
+        "title": "Paediatric Early Warning Scores",
+        "similarity": 1
+      }
+    },
+    {
+      "id": "N026",
+      "title": "Fundus autofluorescence patterns in carriers of X-linked retinitis pigmentosa in the Faroe Islands",
+      "checked_on": "2026-11-28",
+      "nearest_real_title": {
+        "source": "crossref",
+        "title": "Fundus autofluorescence patterns in retinitis pigmentosa",
+        "similarity": 1
+      }
+    }
+  ]
+}
