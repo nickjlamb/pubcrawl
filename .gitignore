@@ -13,3 +13,6 @@ coverage/
 
 # Benchmark dumps (returned label text for anchor verification) — never commit
 benchmark/results/dump-*.json
+
+# check_references benchmark: progress of an interrupted run (the finished run is committed)
+benchmark/results/*.partial.json
