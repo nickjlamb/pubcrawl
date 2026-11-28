@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { parseXml } from "../src/lib/xml-parser.js";
 import {
   parseJatsReferences,
+  flattenText,
   normaliseDoi,
   titleTokens,
   titleSimilarity,
@@ -43,6 +44,13 @@ const BACK = `<back><ref-list>
       <article-title>Relations of epidermal growth factor receptor gene mutation</article-title><source>Zhonghua Fei Bu Ji Bing Za Zhi</source><year>2014</year><volume>7</volume><fpage>27</fpage></element-citation>
     <element-citation publication-type="journal"><article-title>Original-language title</article-title><ext-link ext-link-type="doi" xlink:href="https://doi.org/10.3760/cma.j.issn.1674-6902.2014.01.008">doi</ext-link></element-citation>
   </ref>
+  <ref id="bib-0020"><label>20</label><mixed-citation publication-type="journal">
+    <string-name><given-names>C.</given-names><surname>Glenton</surname></string-name>, <string-name><given-names>S.</given-names><surname>Lewin</surname></string-name>, <source xml:lang="en">Implementation Sci.</source> <year>2015</year>, <fpage>11</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1186/s13012-016-0470-y</pub-id><pub-id pub-id-type="pmid">27430879</pub-id></mixed-citation></ref>
+  <ref id="B18"><label>18</label><element-citation publication-type="journal">
+    <person-group><name><surname>Chivapat</surname><given-names>S.</given-names></name></person-group>
+    <article-title>Chronic toxicity study of <italic>Kaempferia parviflora</italic> Wall ex. extract</article-title>
+    <source>Thai. J. Vet. Med.</source><year>2010</year>
+  </element-citation></ref>
 </ref-list></back>`;
 
 const refs = parseJatsReferences(parseXml(BACK).back);
@@ -50,7 +58,7 @@ const refs = parseJatsReferences(parseXml(BACK).back);
 function ref(overrides: Partial<ParsedReference>): ParsedReference {
   return {
     n: 1, label: "", pmid: "", doi: "", title: "", text: "", first_author: "", year: "",
-    source: "", volume: "", first_page: "", type: "", ...overrides,
+    source: "", volume: "", first_page: "", type: "", untitled: false, ...overrides,
   };
 }
 
@@ -60,8 +68,8 @@ function record(overrides: Partial<CandidateRecord>): CandidateRecord {
 
 describe("parseJatsReferences", () => {
   it("returns every reference in list order", () => {
-    expect(refs.map((r) => r.n)).toEqual([1, 2, 3, 4, 5]);
-    expect(refs.map((r) => r.label)).toEqual(["1", "47", "2", "", "9"]);
+    expect(refs.map((r) => r.n)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(refs.map((r) => r.label)).toEqual(["1", "47", "2", "", "9", "20", "18"]);
   });
 
   it("reads a structured citation", () => {
@@ -104,9 +112,42 @@ describe("parseJatsReferences", () => {
     expect(refs[4].doi).toBe("10.3760/cma.j.issn.1674-6902.2014.01.008");
   });
 
+  // Regression: text inside child elements was dropped whenever the citation also had
+  // text of its own, so this style came out as ",,,." and was flagged not_found.
+  it("keeps the words inside child elements of a mixed citation, without its identifiers", () => {
+    expect(refs[5].text).toContain("Glenton");
+    expect(refs[5].text).toContain("Implementation Sci.");
+    expect(refs[5].text).toContain("2015");
+    expect(refs[5].text).not.toContain("10.1186");
+    expect(refs[5].text).not.toContain("27430879");
+    expect(refs[5]).toMatchObject({ pmid: "27430879", doi: "10.1186/s13012-016-0470-y", first_author: "Glenton", year: "2015" });
+  });
+
+  it("marks a citation with no title as untitled, and only that kind", () => {
+    expect(refs[5]).toMatchObject({ title: "", untitled: true });
+    // A marked-up title, or a title in the citation's own free text, is not untitled.
+    expect(refs[0].untitled).toBe(false);
+    expect(refs[1]).toMatchObject({ title: "", untitled: false });
+    expect(refs[2].untitled).toBe(false);
+  });
+
+  it("keeps the words of a title that are inside inline markup", () => {
+    expect(refs[6].title).toContain("Kaempferia parviflora");
+    expect(refs[6].title).toContain("Chronic toxicity study");
+  });
+
   it("returns an empty list for a paper with no back matter", () => {
     expect(parseJatsReferences(undefined)).toEqual([]);
     expect(parseJatsReferences({})).toEqual([]);
+  });
+});
+
+describe("flattenText", () => {
+  it("collects a node's own text and its children's, skipping attributes and named elements", () => {
+    const node = { "#text": "Smith J. 2020.", source: { "#text": "Lancet", "@_xml:lang": "en" }, "pub-id": { "#text": "10.1/x", "@_pub-id-type": "doi" }, volume: 12 };
+    expect(flattenText(node)).toBe("Smith J. 2020. Lancet 10.1/x 12");
+    expect(flattenText(node, new Set(["pub-id"]))).toBe("Smith J. 2020. Lancet 12");
+    expect(flattenText(undefined)).toBe("");
   });
 });
 
@@ -153,7 +194,7 @@ describe("title comparison", () => {
 describe("compareReference", () => {
   it("matches on title", () => {
     const result = compareReference(ref({ title: "Tau and tauopathies" }), record({ titles: ["Tau and tauopathies."] }));
-    expect(result).toEqual({ match: true, on: "title", similarity: 1 });
+    expect(result).toEqual({ match: true, on: "title", similarity: 1, comparable: true });
   });
 
   it("matches an untitled citation when its text contains the record's title", () => {
@@ -167,7 +208,7 @@ describe("compareReference", () => {
       ref({ title: "Tau and tauopathies", first_author: "Arendt", year: "2016", volume: "126", first_page: "238" }),
       record({ titles: ["Global cancer statistics"], first_author: "Jemal", year: "2011", volume: "61", first_page: "69" }),
     );
-    expect(result).toEqual({ match: false, on: null, similarity: 0 });
+    expect(result).toEqual({ match: false, on: null, similarity: 0, comparable: true });
   });
 
   it("uses an alternative (vernacular) title when the main one differs", () => {
@@ -180,6 +221,19 @@ describe("compareReference", () => {
     const cited = ref({ title: "Titre original en français", first_author: "Dupont", year: "2019", volume: "40", first_page: "377" });
     const translated = record({ titles: ["[An English translation of the title]."], first_author: "Dupont", year: "2019", volume: "40", first_page: "377" });
     expect(compareReference(cited, translated)).toMatchObject({ match: true, on: "bibliographic" });
+  });
+
+  it("says an untitled citation could not be compared, when nothing confirms the record", () => {
+    // The real case: cited as 2015 with the volume tagged as a page; the record is 2016, volume 11, page 93.
+    const cited = ref({ untitled: true, text: "C. Glenton S. Lewin Implementation Sci. 2015 11", first_author: "Glenton", year: "2015", first_page: "11" });
+    const found = record({ titles: ["Expanding the evidence base for global recommendations on health systems."], first_author: "Glenton", year: "2016", volume: "11", first_page: "93" });
+    expect(compareReference(cited, found)).toEqual({ match: false, on: null, similarity: 0, comparable: false });
+  });
+
+  it("still matches an untitled citation whose year, author and volume or page agree", () => {
+    const cited = ref({ untitled: true, text: "C. Glenton Implementation Sci. 2016 11 93", first_author: "Glenton", year: "2016", volume: "11", first_page: "93" });
+    const found = record({ titles: ["Expanding the evidence base."], first_author: "Glenton", year: "2016", volume: "11", first_page: "93" });
+    expect(compareReference(cited, found)).toMatchObject({ match: true, on: "bibliographic", comparable: true });
   });
 
   it("does not use the bibliographic fallback on year and author alone", () => {

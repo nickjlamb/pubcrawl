@@ -257,7 +257,7 @@ export interface ClinicalTrialDetail extends ClinicalTrialSummary {
 
 export type ReferenceStatus = "resolved" | "wrong_identifier" | "not_found" | "not_checked";
 
-export type NotCheckedReason = "no_identifier" | "doi_outside_crossref" | "lookup_failed" | "lookup_limit";
+export type NotCheckedReason = "no_identifier" | "no_title" | "doi_outside_crossref" | "lookup_failed" | "lookup_limit";
 
 /** One reference from a paper's reference list and what its identifiers resolved to. */
 export interface ReferenceCheck {

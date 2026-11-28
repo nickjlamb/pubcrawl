@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **`check_references` no longer flags citations that have no title.** Some journal styles cite with authors, journal, year and page only. The tool had no title to compare with the record an identifier pointed to, so unless year, first author and volume or page all agreed it reported the reference as `not_found`, although nothing showed the identifier was wrong. Such a reference is now `not_checked` with the new reason `no_title`, and its `issues` line gives the title of the record the identifier points to so a reader can confirm it by eye. Citations with a title behave as before. Found on three references of one paper while testing the benchmark runner.
+- **`check_references` read mixed citations incompletely.** When a citation mixed plain text with tagged parts, the words inside the tags (author names, the journal, or an italic species name inside a title) were dropped from the text used for matching. They are now kept, and identifiers are left out of that text so they are not sent to the title search.
+
 ## [2.10.2] — 2026-11-28
 
 ### Added

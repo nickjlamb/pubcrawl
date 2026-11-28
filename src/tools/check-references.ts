@@ -80,7 +80,9 @@ function notChecked(ref: ParsedReference, reason: NotCheckedReason, detail: stri
  * Order of evidence for one reference: its PMID (one batched PubMed call for the
  * whole list), then its DOI at Crossref, then, only if an identifier turned out to
  * be wrong, a Crossref search for the cited title (a second pass, one at a time). A failed lookup never becomes a
- * verdict: the reference is reported as not_checked.
+ * verdict: the reference is reported as not_checked. Nor does a citation with no
+ * title: if its year, author and volume or page do not confirm the record, that is
+ * not_checked ("no_title"), never not_found.
  */
 export async function checkReferences(
   refs: ParsedReference[],
@@ -113,6 +115,7 @@ export async function checkReferences(
 
     const issues: string[] = [];
     let mismatch = false; // an identifier is known to be wrong
+    let unconfirmed = false; // an identifier resolved, but the citation has no title to confirm it with
     let limitReached = false;
     let doiElsewhere = false;
 
@@ -141,8 +144,13 @@ export async function checkReferences(
               ...(status.warning !== undefined && { warning: status.warning }),
             };
           }
-          mismatch = true;
-          issues.push(`PMID ${ref.pmid} is a different record: "${shorten(record.titles[0] ?? "")}".`);
+          if (result.comparable) {
+            mismatch = true;
+            issues.push(`PMID ${ref.pmid} is a different record: "${shorten(record.titles[0] ?? "")}".`);
+          } else {
+            unconfirmed = true;
+            issues.push(`PMID ${ref.pmid} is "${shorten(record.titles[0] ?? "")}". The citation has no title, and its year, first author and volume or page did not confirm that record.`);
+          }
         }
       }
     }
@@ -166,8 +174,13 @@ export async function checkReferences(
                 retracted: null,
               };
             }
-            mismatch = true;
-            issues.push(`DOI ${ref.doi} is a different work: "${shorten(record.titles[0] ?? "")}".`);
+            if (result.comparable) {
+              mismatch = true;
+              issues.push(`DOI ${ref.doi} is a different work: "${shorten(record.titles[0] ?? "")}".`);
+            } else {
+              unconfirmed = true;
+              issues.push(`DOI ${ref.doi} is "${shorten(record.titles[0] ?? "")}". The citation has no title, and its year, first author and volume or page did not confirm that work.`);
+            }
           } else if (!takeLookup()) {
             limitReached = true;
           } else if (await lookups.doiIsRegistered(ref.doi)) {
@@ -184,6 +197,9 @@ export async function checkReferences(
     }
 
     if (!mismatch) {
+      if (unconfirmed) {
+        return notChecked(ref, "no_title", "The citation gives no title, so the record its identifier points to could not be confirmed as the cited work.", issues);
+      }
       if (doiElsewhere) {
         return notChecked(ref, "doi_outside_crossref", "The DOI exists, but its record could not be compared with the citation.", issues);
       }
