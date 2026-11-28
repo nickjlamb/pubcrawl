@@ -12,7 +12,7 @@
  * journals and typos fail for innocent reasons. A reference that could not be
  * checked is `not_checked` and is never counted as clean.
  */
-import { extractText, findAllElements } from "./xml-parser.js";
+import { extractText, findAllElements, parseXml } from "./xml-parser.js";
 
 /** One entry of a paper's reference list, as the paper cites it. */
 export interface ParsedReference {
@@ -68,10 +68,45 @@ export interface MatchResult {
   comparable: boolean;
 }
 
-/** Title similarity at or above this is a match. */
-export const TITLE_MATCH_THRESHOLD = 0.7;
+/**
+ * Title similarity at or above this confirms the record an identifier points to.
+ *
+ * Raised from 0.7 to 0.8 on 28 November 2026, on the benchmark's development set:
+ * of 1,210 references confirmed by title, one scored between 0.7 and 0.8, and it
+ * was a wrong match (a sister paper by the same authors, 0.73). The nine between
+ * 0.8 and 0.9 were all the cited paper with a typo or a small wording difference.
+ */
+export const TITLE_MATCH_THRESHOLD = 0.8;
 /** Share of a record's title words that must appear in an unstructured citation. */
 export const TEXT_COVERAGE_THRESHOLD = 0.8;
+/**
+ * A work found by searching for a title must match this closely to be offered as
+ * the cited work. Higher than TITLE_MATCH_THRESHOLD on purpose: a record an
+ * identifier points to starts with evidence in its favour, a search hit has none.
+ */
+export const SEARCH_MATCH_THRESHOLD = 0.9;
+/** A search hit for a citation with no marked-up title needs a title of at least this many words. */
+export const MIN_SEARCH_TITLE_WORDS = 6;
+
+const INLINE_MARKUP = /<\/?(?:italic|bold|sub|sup|sc|underline|monospace|roman|overline|strike|named-content|styled-content)(?:\s[^<>]*)?>/g;
+
+/**
+ * Remove inline formatting tags from article XML, keeping the text inside them.
+ *
+ * The XML parser hands back an element's own text and its children separately, so
+ * "upstream of <italic>Hoxb8</italic> and <italic>Shh</italic> in limb" arrived as
+ * "upstream ofandin limb" plus two stray words: glued, and out of order. Taking the
+ * formatting tags out first leaves the sentence as the authors wrote it.
+ */
+export function stripInlineMarkup(xml: string): string {
+  return xml.replace(INLINE_MARKUP, "");
+}
+
+/** Parse PMC article XML for reference checking: inline formatting removed first. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function parseArticleXml(xml: string): any {
+  return parseXml(stripInlineMarkup(xml));
+}
 
 /** A citation's own free text needs at least this many words (of three or more letters) to hold a title. */
 export const MIN_FREE_TEXT_WORDS = 4;
@@ -253,10 +288,29 @@ export function parseJatsReferences(back: unknown): ParsedReference[] {
   return parsed;
 }
 
+/** `&amp;lt;i&amp;gt;` and the like, as Crossref sometimes returns titles: decode so the tags can be removed. */
+function decodeEntities(text: string): string {
+  let out = text;
+  for (let i = 0; i < 3 && /&(amp|lt|gt|quot|apos|#39);/.test(out); i++) {
+    out = out
+      .replace(/&amp;/g, "&")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&quot;/g, '"')
+      .replace(/&(apos|#39);/g, "'");
+  }
+  return out;
+}
+
 /** Lower-case words of a title, without markup, accents or punctuation. */
 export function titleTokens(title: string): string[] {
-  const plain = title
+  const plain = decodeEntities(title)
+    // Subscript and superscript tags sit inside a word (Crossref: H<sub>2</sub>O<sub>2</sub>), so they
+    // are removed without leaving a gap; any other tag separates words.
+    .replace(/<\/?su[bp](?:\s[^<>]*)?>/gi, "")
     .replace(/<[^>]*>/g, " ")
+    // PubMed writes subscripts and superscripts in brackets: H(2)O(2), Cu(2+). Papers cite H2O2, Cu2+.
+    .replace(/\((\d+[+-]?)\)/g, "$1")
     .normalize("NFKD")
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
@@ -277,10 +331,24 @@ export function titleSimilarity(a: string, b: string): number {
   if (setA.size === 0 || setB.size === 0) return 0;
   let shared = 0;
   for (const token of setA) if (setB.has(token)) shared += 1;
-  const dice = (2 * shared) / (setA.size + setB.size);
   const smaller = Math.min(setA.size, setB.size);
   const contained = smaller >= 4 && shared === smaller ? 1 : 0;
-  return Math.max(dice, contained);
+  return Math.max(titleOverlap(a, b), contained);
+}
+
+/**
+ * Word-set overlap (Dice) of two titles, 0 to 1, with no credit for one title
+ * sitting inside the other. Used for search hits, where a short real title
+ * ("Paediatric Early Warning Scores") inside a longer cited one is a different
+ * paper far more often than a dropped subtitle.
+ */
+export function titleOverlap(a: string, b: string): number {
+  const setA = new Set(titleTokens(a));
+  const setB = new Set(titleTokens(b));
+  if (setA.size === 0 || setB.size === 0) return 0;
+  let shared = 0;
+  for (const token of setA) if (setB.has(token)) shared += 1;
+  return (2 * shared) / (setA.size + setB.size);
 }
 
 /** Share of the title's words that appear in a block of citation text, 0 to 1. */
@@ -338,12 +406,35 @@ export function compareReference(ref: ParsedReference, record: CandidateRecord):
   return { match: false, on: null, similarity: rounded, comparable: !ref.untitled };
 }
 
+/**
+ * Is a work that a title search returned the cited work?
+ *
+ * Stricter than `compareReference`, and by title only: nothing but the title led
+ * to this record, so year, author and page are not allowed to stand in for it.
+ * A marked-up title must overlap almost completely. For a citation whose title
+ * is only in its free text, nearly every word of the record's title must appear
+ * there, and that title must be long enough not to be a generic phrase.
+ */
+export function compareSearchHit(ref: ParsedReference, record: CandidateRecord): { match: boolean; similarity: number } {
+  let similarity = 0;
+  for (const title of record.titles) {
+    if (!title) continue;
+    const score = ref.title
+      ? titleOverlap(ref.title, title)
+      : new Set(titleTokens(title)).size >= MIN_SEARCH_TITLE_WORDS ? textCoverage(title, ref.text) : 0;
+    if (score > similarity) similarity = score;
+  }
+  return { match: similarity >= SEARCH_MATCH_THRESHOLD, similarity: Math.round(similarity * 100) / 100 };
+}
+
 /** A PubMed esummary document as a candidate record, or null when PubMed has no such PMID. */
 export function recordFromSummary(pmid: string, doc: unknown): CandidateRecord | null {
   if (!isRecord(doc) || doc.error !== undefined) return null;
   const title = String(doc.title ?? "");
   const vernacular = String(doc.vernaculartitle ?? "");
-  if (!title && !vernacular) return null;
+  // Books and guidelines (NCBI Bookshelf records) have an empty `title`; theirs is in `booktitle`.
+  const book = String(doc.booktitle ?? "");
+  if (!title && !vernacular && !book) return null;
   const authors = asArray(doc.authors);
   const first = isRecord(authors[0]) ? String(authors[0].name ?? "") : "";
   let doi = "";
@@ -354,7 +445,7 @@ export function recordFromSummary(pmid: string, doc: unknown): CandidateRecord |
     via: "pubmed",
     pmid,
     doi,
-    titles: [title, vernacular].filter(Boolean),
+    titles: [title, vernacular, book].filter(Boolean),
     // esummary names are "Surname Initials"; keep the surname part.
     first_author: first.replace(/\s+[A-Z]{1,4}$/, ""),
     year: String(doc.pubdate ?? "").match(/\d{4}/)?.[0] ?? String(doc.epubdate ?? "").match(/\d{4}/)?.[0] ?? "",

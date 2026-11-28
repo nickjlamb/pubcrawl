@@ -3,9 +3,13 @@ import { parseXml } from "../src/lib/xml-parser.js";
 import {
   parseJatsReferences,
   flattenText,
+  stripInlineMarkup,
+  parseArticleXml,
   normaliseDoi,
   titleTokens,
   titleSimilarity,
+  titleOverlap,
+  compareSearchHit,
   textCoverage,
   compareReference,
   recordFromSummary,
@@ -142,6 +146,28 @@ describe("parseJatsReferences", () => {
   });
 });
 
+describe("stripInlineMarkup", () => {
+  // Regression from the benchmark's development run: this title came out as
+  // "upstream ofandin limb development" and no longer matched its own Crossref record.
+  const XML = `<back><ref-list><ref id="r1"><element-citation publication-type="journal">
+    <article-title>The microRNA miR-196 acts upstream of <italic toggle="yes">Hoxb8</italic> and <italic>Shh</italic> in limb development</article-title>
+    <source>Nature</source><year>2005</year></element-citation></ref>
+    <ref id="r2"><mixed-citation>Huang D. Polarons in a doped MoSe<sub>2</sub> monolayer. <italic>Phys. Rev. X</italic> <bold>13</bold>, 011029 (2023).</mixed-citation></ref>
+  </ref-list></back>`;
+
+  it("removes formatting tags and keeps their text in place", () => {
+    expect(stripInlineMarkup("of <italic toggle=\"yes\">Hoxb8</italic> and H<sub>2</sub>O")).toBe("of Hoxb8 and H2O");
+    expect(stripInlineMarkup("<source>Lancet</source>")).toBe("<source>Lancet</source>");
+  });
+
+  it("gives titles with inline markup in their written order", () => {
+    const [first, second] = parseJatsReferences(parseArticleXml(XML).back);
+    expect(first.title).toBe("The microRNA miR-196 acts upstream of Hoxb8 and Shh in limb development");
+    expect(second.text).toContain("MoSe2 monolayer");
+    expect(second.text).toContain("Phys. Rev. X");
+  });
+});
+
 describe("flattenText", () => {
   it("collects a node's own text and its children's, skipping attributes and named elements", () => {
     const node = { "#text": "Smith J. 2020.", source: { "#text": "Lancet", "@_xml:lang": "en" }, "pub-id": { "#text": "10.1/x", "@_pub-id-type": "doi" }, volume: 12 };
@@ -168,6 +194,16 @@ describe("title comparison", () => {
   it("ignores case, punctuation, accents and markup", () => {
     expect(titleTokens("Häupl's <i>Tau</i>-pathology: a Review.")).toEqual(["haupl", "s", "tau", "pathology", "a", "review"]);
     expect(titleSimilarity("Tau and tauopathies.", "TAU AND TAUOPATHIES")).toBe(1);
+  });
+
+  it("reads PubMed's bracketed subscripts and superscripts as the paper cites them", () => {
+    expect(titleSimilarity("Degradation mechanism of cyanide in water using a UV-LED/H2O2/Cu2+ system", "Degradation mechanism of cyanide in water using a UV-LED/H(2)O(2)/Cu(2+) system.")).toBe(1);
+  });
+
+  // Regression from the development run: this pair scored under 0.8 and a correct DOI was flagged.
+  it("reads subscripts in a Crossref title as part of the word", () => {
+    expect(titleSimilarity("Photo-oxidation of cyanide in aqueous solution by the UV/H2O2 process", "Photo‐oxidation of cyanide in aqueous solution by the UV/H<sub>2</sub>O<sub>2</sub> process")).toBe(1);
+    expect(titleTokens("TiO<sub>2</sub> <i>in vivo</i>")).toEqual(["tio2", "in", "vivo"]);
   });
 
   it("ignores word order, which inline markup can change", () => {
@@ -243,6 +279,57 @@ describe("compareReference", () => {
   });
 });
 
+describe("compareSearchHit", () => {
+  it("accepts a search hit with the same title", () => {
+    const hit = record({ via: "crossref", titles: ["Tau and tauopathies"] });
+    expect(compareSearchHit(ref({ title: "Tau and tauopathies." }), hit)).toEqual({ match: true, similarity: 1 });
+  });
+
+  // The near-neighbour cases from the benchmark's development run: each of these
+  // was offered as "the cited work" under the looser rule.
+  it("rejects a short real title sitting inside a longer cited one", () => {
+    const cited = ref({ title: "Corneal nerve fibre loss precedes albuminuria in adolescents with maturity-onset diabetes of the young" });
+    const hit = record({ via: "crossref", titles: ["Maturity Onset Diabetes in the Young"] });
+    expect(titleSimilarity(cited.title, hit.titles[0])).toBe(1);
+    expect(compareSearchHit(cited, hit).match).toBe(false);
+  });
+
+  it("rejects a different paper on the same subject", () => {
+    const cited = ref({ title: "Hydroxychloroquine and risk of incident atrial fibrillation in systemic lupus erythematosus" });
+    const hit = record({ via: "crossref", titles: ["Association of Hydroxychloroquine Use With Decreased Incident Atrial Fibrillation in Systemic Lupus Erythematosus"] });
+    expect(titleSimilarity(cited.title, hit.titles[0])).toBeGreaterThanOrEqual(0.7);
+    expect(compareSearchHit(cited, hit).match).toBe(false);
+  });
+
+  it("does not let year, author and page stand in for the title", () => {
+    const cited = ref({ title: "One paper", first_author: "Smith", year: "2019", volume: "40", first_page: "377" });
+    const hit = record({ via: "crossref", titles: ["Another paper entirely"], first_author: "Smith", year: "2019", volume: "40", first_page: "377" });
+    expect(compareReference(cited, hit).match).toBe(true);
+    expect(compareSearchHit(cited, hit).match).toBe(false);
+  });
+
+  it("matches a title Crossref returns with entity-encoded markup", () => {
+    const cited = ref({ title: "NMR spectral analysis and hydrolysis studies of rebaudioside N, a minor steviol glycoside of Stevia rebaudiana Bertoni" });
+    const hit = record({ via: "crossref", titles: ["NMR Spectral Analysis and Hydrolysis Studies of Rebaudioside N, a Minor Steviol Glycoside of &amp;lt;i&amp;gt;Stevia rebaudiana&amp;lt;/i&amp;gt; Bertoni"] });
+    expect(compareSearchHit(cited, hit)).toEqual({ match: true, similarity: 1 });
+  });
+
+  it("for a title held only in free text, needs a long enough record title that is nearly all there", () => {
+    const cited = ref({ text: "Huang, D. et al. Quantum dynamics of attractive and repulsive polarons in a doped MoSe2 monolayer. Phys. Rev. X 13, 011029 (2023)." });
+    const same = record({ via: "crossref", titles: ["Quantum Dynamics of Attractive and Repulsive Polarons in a Doped MoSe2 Monolayer"] });
+    const generic = record({ via: "crossref", titles: ["Quantum dynamics of polarons"] });
+    expect(compareSearchHit(cited, same).match).toBe(true);
+    expect(compareSearchHit(cited, generic).match).toBe(false);
+  });
+});
+
+describe("titleOverlap", () => {
+  it("gives no credit for one title inside another", () => {
+    expect(titleOverlap("Paediatric Early Warning Scores", "Paediatric early warning scores and unplanned intensive care transfer in a Nairobi teaching hospital")).toBeLessThan(0.6);
+    expect(titleOverlap("Tau and tauopathies.", "TAU AND TAUOPATHIES")).toBe(1);
+  });
+});
+
 describe("recordFromSummary", () => {
   const doc = {
     uid: "27615390",
@@ -265,6 +352,16 @@ describe("recordFromSummary", () => {
       year: "2016",
       volume: "126",
       first_page: "238",
+    });
+  });
+
+  // Regression: a WHO guideline's PMID was reported as "not in PubMed".
+  it("reads the title of a book record, which PubMed keeps in booktitle", () => {
+    const book = { uid: "28079998", title: "", booktitle: "WHO Recommendations on Antenatal Care for a Positive Pregnancy Experience", pubdate: "2016", doctype: "book" };
+    expect(recordFromSummary("28079998", book)).toMatchObject({
+      pmid: "28079998",
+      titles: ["WHO Recommendations on Antenatal Care for a Positive Pregnancy Experience"],
+      year: "2016",
     });
   });
 

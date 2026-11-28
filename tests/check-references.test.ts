@@ -103,6 +103,21 @@ describe("checkReferences", () => {
     });
   });
 
+  it("does not offer a short real title inside the cited one as the cited work", async () => {
+    const sources = lookups({ search: [{ DOI: "10.5005/jp/books/12092_4", title: ["Maturity Onset Diabetes in the Young"] }] });
+    const cited = ref(1, { doi: "10.9999/made.up", title: "Corneal nerve fibre loss precedes albuminuria in adolescents with maturity-onset diabetes of the young" });
+    const [check] = await checkReferences([cited], sources);
+    expect(check.status).toBe("not_found");
+    expect(check.found).toBeUndefined();
+  });
+
+  it("resolves a book or guideline through its PMID", async () => {
+    const sources = lookups({ pubmed: { "28079998": { title: "", booktitle: "WHO Recommendations on Antenatal Care for a Positive Pregnancy Experience", pubdate: "2016", pubtype: ["Review", "Practice Guideline"] } } });
+    const cited = ref(1, { pmid: "28079998", title: "WHO recommendations on antenatal care for a positive pregnancy experience", type: "book" });
+    const [check] = await checkReferences([cited], sources);
+    expect(check).toMatchObject({ status: "resolved", matched_by: "pmid", retracted: false });
+  });
+
   it("resolves through the DOI when the PMID is wrong, and keeps the PMID problem on record", async () => {
     const sources = lookups({
       pubmed: { "21296855": OTHER },
