@@ -33,6 +33,12 @@ export interface ParsedReference {
   first_page: string;
   /** JATS `publication-type` (journal, book, eref, other ...), when given. */
   type: string;
+  /**
+   * True when the citation gives no title at all: none is marked up, and its own
+   * free text is too short to hold one. Some journal styles cite this way
+   * (authors, journal, year, page). Such a citation cannot be compared by title.
+   */
+  untitled: boolean;
 }
 
 /** A record an identifier or a title search resolved to. */
@@ -54,6 +60,12 @@ export interface MatchResult {
   on: "title" | "bibliographic" | null;
   /** Best title similarity found, 0 to 1, to two decimals. */
   similarity: number;
+  /**
+   * False when there is no match and none could have been established: the
+   * citation has no title, so only year, first author and volume or page could be
+   * compared, and they did not agree. That is "could not confirm", not "different work".
+   */
+  comparable: boolean;
 }
 
 /** Title similarity at or above this is a match. */
@@ -61,7 +73,37 @@ export const TITLE_MATCH_THRESHOLD = 0.7;
 /** Share of a record's title words that must appear in an unstructured citation. */
 export const TEXT_COVERAGE_THRESHOLD = 0.8;
 
+/** A citation's own free text needs at least this many words (of three or more letters) to hold a title. */
+export const MIN_FREE_TEXT_WORDS = 4;
+
 const CITATION_KEYS = ["element-citation", "mixed-citation", "citation", "nlm-citation"] as const;
+
+/** Elements that hold identifiers and links, not words of the citation. */
+const IDENTIFIER_ELEMENTS = new Set(["pub-id", "ext-link", "uri", "object-id"]);
+
+/**
+ * Every piece of text under a node: its own text and that of all its children.
+ *
+ * `extractText` returns only a node's own text when it has any, so for mixed
+ * content (`<mixed-citation>Smith J. <source>Lancet</source> 2020.</mixed-citation>`,
+ * or a title with an `<italic>` species name) the words inside child elements were
+ * lost. The parser does not keep the order of text and children, so the words can
+ * come out reordered; every comparison here works on word sets, where order does
+ * not matter.
+ */
+export function flattenText(node: unknown, skip: ReadonlySet<string> = new Set()): string {
+  if (node === undefined || node === null) return "";
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map((item) => flattenText(item, skip)).filter(Boolean).join(" ");
+  if (typeof node !== "object") return "";
+  const parts: string[] = [];
+  for (const [key, value] of Object.entries(node as Record<string, unknown>)) {
+    if (key.startsWith("@_") || skip.has(key)) continue;
+    const text = flattenText(value, skip);
+    if (text) parts.push(text);
+  }
+  return parts.join(" ");
+}
 
 function asArray(value: unknown): unknown[] {
   if (value === undefined || value === null) return [];
@@ -141,11 +183,19 @@ function firstSurname(citation: Record<string, unknown>): string {
 
 function field(citation: Record<string, unknown>, key: string): string {
   const value = asArray(citation[key])[0];
-  return value === undefined ? "" : clean(extractText(value));
+  return value === undefined ? "" : clean(flattenText(value));
+}
+
+/** Words of three or more letters in the citation's own text, outside any child element. */
+function freeTextWords(citation: Record<string, unknown>): number {
+  const own = citation["#text"];
+  if (own === undefined || own === null) return 0;
+  return titleTokens(String(own)).filter((token) => token.length >= 3).length;
 }
 
 function parseCitation(citation: Record<string, unknown>): Omit<ParsedReference, "n" | "label"> {
-  const text = clean(extractText(citation));
+  // Identifiers are left out of the text: it is compared with titles and sent to a title search.
+  const text = clean(flattenText(citation, IDENTIFIER_ELEMENTS));
   const ids = pubIds(citation);
   let doi = ids.doi;
   if (!doi) {
@@ -153,10 +203,12 @@ function parseCitation(citation: Record<string, unknown>): Omit<ParsedReference,
     if (inText) doi = normaliseDoi(inText[0]);
   }
   const year = field(citation, "year").match(/\d{4}/)?.[0] ?? "";
+  const title = field(citation, "article-title") || field(citation, "chapter-title");
   return {
     pmid: ids.pmid,
     doi,
-    title: field(citation, "article-title") || field(citation, "chapter-title"),
+    title,
+    untitled: title === "" && freeTextWords(citation) < MIN_FREE_TEXT_WORDS,
     text,
     first_author: firstSurname(citation),
     year,
@@ -185,14 +237,17 @@ export function parseJatsReferences(back: unknown): ParsedReference[] {
       n: parsed.length + 1,
       label: ref.label === undefined ? "" : clean(extractText(ref.label)),
       pmid: "", doi: "", title: "", text: "", first_author: "", year: "",
-      source: "", volume: "", first_page: "", type: "",
+      source: "", volume: "", first_page: "", type: "", untitled: true,
     };
     for (const copy of copies) {
-      for (const key of Object.keys(copy) as Array<keyof typeof copy>) {
-        if (!merged[key] && copy[key]) merged[key] = copy[key];
+      const { untitled, ...fields } = copy;
+      for (const key of Object.keys(fields) as Array<keyof typeof fields>) {
+        if (!merged[key] && fields[key]) merged[key] = fields[key];
       }
+      // Untitled only if every copy is: one copy with a title, marked up or in free text, is enough.
+      if (!untitled) merged.untitled = false;
     }
-    if (!merged.text) merged.text = clean(extractText(ref));
+    if (!merged.text) merged.text = clean(flattenText(ref, IDENTIFIER_ELEMENTS));
     parsed.push(merged);
   }
   return parsed;
@@ -254,6 +309,10 @@ function firstPageOf(pages: string): string {
  * Title first. When the titles differ (most often a translated title: PubMed
  * shows an English translation, the paper cites the original), the reference
  * still matches if year, first author and either volume or first page agree.
+ *
+ * A citation with no title at all can only match that second way. When it does
+ * not, the result says so (`comparable: false`): the record may well be the cited
+ * work, and nothing here can show otherwise.
  */
 export function compareReference(ref: ParsedReference, record: CandidateRecord): MatchResult {
   let similarity = 0;
@@ -266,16 +325,17 @@ export function compareReference(ref: ParsedReference, record: CandidateRecord):
   }
   const threshold = ref.title ? TITLE_MATCH_THRESHOLD : TEXT_COVERAGE_THRESHOLD;
   const rounded = Math.round(similarity * 100) / 100;
-  if (similarity >= threshold) return { match: true, on: "title", similarity: rounded };
+  if (similarity >= threshold) return { match: true, on: "title", similarity: rounded, comparable: true };
 
   const yearAgrees = ref.year !== "" && ref.year === record.year;
   const authorAgrees = sameSurname(ref.first_author, record.first_author);
   const volumeAgrees = ref.volume !== "" && ref.volume.toLowerCase() === record.volume.toLowerCase();
   const pageAgrees = ref.first_page !== "" && firstPageOf(ref.first_page) === firstPageOf(record.first_page);
   if (yearAgrees && authorAgrees && (volumeAgrees || pageAgrees)) {
-    return { match: true, on: "bibliographic", similarity: rounded };
+    return { match: true, on: "bibliographic", similarity: rounded, comparable: true };
   }
-  return { match: false, on: null, similarity: rounded };
+  // No match. For a citation with no title that is "could not confirm", not "a different work".
+  return { match: false, on: null, similarity: rounded, comparable: !ref.untitled };
 }
 
 /** A PubMed esummary document as a candidate record, or null when PubMed has no such PMID. */

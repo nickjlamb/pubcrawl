@@ -10,7 +10,7 @@ import type { ParsedReference } from "../src/lib/references.js";
 function ref(n: number, overrides: Partial<ParsedReference>): ParsedReference {
   return {
     n, label: String(n), pmid: "", doi: "", title: "", text: "", first_author: "", year: "",
-    source: "", volume: "", first_page: "", type: "journal", ...overrides,
+    source: "", volume: "", first_page: "", type: "journal", untitled: false, ...overrides,
   };
 }
 
@@ -116,6 +116,29 @@ describe("checkReferences", () => {
   it("does not judge a DOI registered outside Crossref", async () => {
     const [check] = await checkReferences([ref(1, { doi: "10.48550/arXiv.2401.00001", title: "A preprint" })], lookups({ registered: ["10.48550/arXiv.2401.00001"] }));
     expect(check).toMatchObject({ status: "not_checked", not_checked_reason: "doi_outside_crossref" });
+  });
+
+  // Regression: journals that cite without titles had every reference flagged not_found.
+  it("reports an untitled citation it cannot confirm as not_checked, never as not_found", async () => {
+    const sources = lookups({ pubmed: { "27430879": { title: "Expanding the evidence base for global recommendations.", authors: [{ name: "Glenton C" }], pubdate: "2016 Jul 18", volume: "11", pages: "93" } } });
+    const cited = ref(1, { pmid: "27430879", untitled: true, text: "C. Glenton S. Lewin Implementation Sci. 2015 11", first_author: "Glenton", year: "2015", first_page: "11" });
+    const [check] = await checkReferences([cited], sources);
+    expect(check).toMatchObject({ status: "not_checked", not_checked_reason: "no_title", retracted: null });
+    expect(check.issues?.[0]).toContain("The citation has no title");
+    expect(isFlagged(check)).toBe(false);
+    expect(sources.calls.search).toBe(0);
+  });
+
+  it("resolves an untitled citation when year, author and page confirm the record", async () => {
+    const sources = lookups({ pubmed: { "27430879": { title: "Expanding the evidence base.", authors: [{ name: "Glenton C" }], pubdate: "2016 Jul 18", volume: "11", pages: "93", pubtype: ["Journal Article"] } } });
+    const cited = ref(1, { pmid: "27430879", untitled: true, text: "C. Glenton Implementation Sci. 2016 11 93", first_author: "Glenton", year: "2016", volume: "11", first_page: "93" });
+    const [check] = await checkReferences([cited], sources);
+    expect(check).toMatchObject({ status: "resolved", matched_by: "pmid", retracted: false });
+  });
+
+  it("still calls a titled citation with a wrong identifier not_found", async () => {
+    const [check] = await checkReferences([ref(1, { pmid: "21296855", title: "Deep learning biomarkers of imaginary disease", untitled: false })], lookups({ pubmed: { "21296855": OTHER } }));
+    expect(check.status).toBe("not_found");
   });
 
   it("reports a reference with no identifier as not_checked, never as clean", async () => {
