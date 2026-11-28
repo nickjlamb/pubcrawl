@@ -4,10 +4,12 @@ import { cache, TTL } from "../lib/cache.js";
 import { efetch, esummary, pmidToPmcid } from "../lib/ncbi.js";
 import { getCrossrefWork, doiIsRegistered, searchCrossref } from "../lib/crossref.js";
 import { statusFromSummary, type PublicationStatus } from "../lib/publication-status.js";
-import { parseXml, extractText } from "../lib/xml-parser.js";
+import { extractText } from "../lib/xml-parser.js";
 import {
   parseJatsReferences,
+  parseArticleXml,
   compareReference,
+  compareSearchHit,
   recordFromSummary,
   recordFromCrossref,
   citationLine,
@@ -223,11 +225,11 @@ export async function checkReferences(
       const query = ref.title ? [ref.title, ref.first_author, ref.year].filter(Boolean).join(" ") : ref.text;
       for (const work of await lookups.searchCrossref(query)) {
         const record = recordFromCrossref(work);
-        if (record && compareReference(ref, record).match) {
+        if (record && compareSearchHit(ref, record).match) {
           return {
             ...base(ref),
             status: "wrong_identifier",
-            detail: "The identifier given does not match the citation, but a work with this title exists.",
+            detail: "The identifier given does not match the citation, but a work with almost exactly this title exists.",
             issues,
             found: { doi: record.doi, title: record.titles[0] ?? "" },
             retracted: null,
@@ -315,7 +317,7 @@ export function registerCheckReferencesTool(server: McpServer): void {
         let full = cache.get<ReferenceCheckResult>(cacheKey);
         if (!full) {
           const xml = await efetch({ db: "pmc", id: pmcid.slice(3), rettype: "xml" });
-          const parsed = parseXml(xml);
+          const parsed = parseArticleXml(xml);
           const found = parsed["pmc-articleset"]?.article ?? parsed.article;
           const article = Array.isArray(found) ? found[0] : found;
           if (!article) {

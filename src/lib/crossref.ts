@@ -107,8 +107,15 @@ export async function doiIsRegistered(doi: string): Promise<boolean> {
   }
 }
 
+/**
+ * How many search results to look through. Crossref ranks loosely: in the
+ * benchmark's development run a well-known paper sat fifth for its own exact
+ * title, behind four papers that shared its key words.
+ */
+export const SEARCH_ROWS = 10;
+
 /** The closest Crossref works for a free-text citation (title, or the whole reference). */
-export async function searchCrossref(citation: string, rows = 3): Promise<Record<string, unknown>[]> {
+export async function searchCrossref(citation: string, rows = SEARCH_ROWS): Promise<Record<string, unknown>[]> {
   const params = new URLSearchParams({
     "query.bibliographic": citation.slice(0, 400),
     rows: String(rows),

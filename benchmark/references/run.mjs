@@ -28,10 +28,10 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { execSync } from "node:child_process";
 import { efetch, esummary } from "../../dist/lib/ncbi.js";
-import { parseXml } from "../../dist/lib/xml-parser.js";
 import { getCrossrefWork, doiIsRegistered, searchCrossref } from "../../dist/lib/crossref.js";
 import {
   parseJatsReferences,
+  parseArticleXml,
   titleSimilarity,
   TITLE_MATCH_THRESHOLD,
   TEXT_COVERAGE_THRESHOLD,
@@ -241,7 +241,8 @@ function flagsCsv(papers) {
 }
 
 async function checkPaper(pmcid) {
-  const parsed = parseXml(await efetch({ db: "pmc", id: pmcid.replace(/^PMC/i, ""), rettype: "xml" }));
+  // The same parse the tool uses, so the benchmark reads a paper exactly as check_references does.
+  const parsed = parseArticleXml(await efetch({ db: "pmc", id: pmcid.replace(/^PMC/i, ""), rettype: "xml" }));
   const found = parsed["pmc-articleset"]?.article ?? parsed.article;
   const article = Array.isArray(found) ? found[0] : found;
   if (!article) throw new Error("no article in the PMC record");

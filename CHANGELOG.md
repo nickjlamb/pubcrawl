@@ -7,7 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **`check_references` is stricter about what counts as the same paper.** These changes come from the development run of the benchmark (`benchmark/REFERENCES-PROTOCOL.md`), which is where the evidence is recorded.
+  - A work found by searching for a title is offered as the cited work (`wrong_identifier`, with `found`) only when the titles overlap almost completely (0.9), with no credit for a short title sitting inside a longer one. Before, a different paper on the same subject, or one with a short generic title such as "Maturity Onset Diabetes in the Young", could be offered: six of eight test cases built to probe this were wrongly matched, and none is now.
+  - The record an identifier points to must match the cited title at 0.8, up from 0.7. Of 1,358 references confirmed by identifier in the development set, one scored between 0.7 and 0.8, and it was a sister paper by the same authors, not the cited one.
+  - The title search looks through 10 Crossref results, up from 3. A widely cited paper ranked fifth for its own exact title.
+
 ### Fixed
+- **`check_references` reported the PMID of a book or guideline as "not in PubMed".** PubMed keeps a book record's title in a different field (`booktitle`), which was not read, so a correct PMID for, say, a WHO guideline was treated as missing.
+- **Titles with inline formatting were read scrambled.** "upstream of *Hoxb8* and *Shh* in limb development" arrived as "upstream ofandin limb development" with the italic words out of place, which could stop a reference matching its own record. Formatting tags are now removed before the paper is parsed. Subscripts in Crossref titles (`H<sub>2</sub>O<sub>2</sub>`), PubMed's bracketed form (`H(2)O(2)`) and entity-encoded markup are read as the paper cites them.
 - **`check_references` no longer flags citations that have no title.** Some journal styles cite with authors, journal, year and page only. The tool had no title to compare with the record an identifier pointed to, so unless year, first author and volume or page all agreed it reported the reference as `not_found`, although nothing showed the identifier was wrong. Such a reference is now `not_checked` with the new reason `no_title`, and its `issues` line gives the title of the record the identifier points to so a reader can confirm it by eye. Citations with a title behave as before. Found on three references of one paper while testing the benchmark runner.
 - **`check_references` read mixed citations incompletely.** When a citation mixed plain text with tagged parts, the words inside the tags (author names, the journal, or an italic species name inside a title) were dropped from the text used for matching. They are now kept, and identifiers are left out of that text so they are not sent to the title search.
 
