@@ -1,0 +1,71 @@
+{
+  "protocol": "benchmark/REFERENCES-PROTOCOL.md",
+  "set": "held-out",
+  "run": 1,
+  "code_commit": "1c68f0399e36a97b39e97f8e1be6f640e187fa8c",
+  "computed_on": "2026-11-28",
+  "flags": {
+    "total": 7,
+    "by_label": {
+      "A": 5,
+      "B": 2,
+      "C": 0,
+      "D": 0
+    },
+    "by_status_and_label": {
+      "wrong_identifier": {
+        "A": 2,
+        "B": 1,
+        "C": 0,
+        "D": 0
+      },
+      "not_found": {
+        "A": 3,
+        "B": 1,
+        "C": 0,
+        "D": 0
+      }
+    },
+    "adjudicated_by": [
+      "Nick Lamb"
+    ]
+  },
+  "identifier_precision": {
+    "k": 5,
+    "n": 7,
+    "proportion": 0.7143,
+    "low": 0.3589,
+    "high": 0.9178
+  },
+  "non_existence_precision": {
+    "k": 0,
+    "n": 4,
+    "proportion": 0,
+    "low": 0,
+    "high": 0.4899
+  },
+  "tool_error_rate": {
+    "k": 2,
+    "n": 3213,
+    "proportion": 0.0006,
+    "low": 0.0002,
+    "high": 0.0023,
+    "per_1000": 0.6
+  },
+  "audit": {
+    "drawn": 100,
+    "same_work": 99,
+    "different_work": 1,
+    "unsure": 0,
+    "audited_by": [
+      "Nick Lamb"
+    ]
+  },
+  "wrong_match_rate": {
+    "k": 1,
+    "n": 100,
+    "proportion": 0.01,
+    "low": 0.0018,
+    "high": 0.0545
+  }
+}
