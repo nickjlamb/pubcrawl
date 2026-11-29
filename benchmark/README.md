@@ -4,6 +4,8 @@ Deterministic checks that the labelling and trials tools return what the
 sources say — no LLM judge, no scoring model. Run against the *built* server
 (`dist/`), so it tests the code being released.
 
+> `check_references` is measured separately, by a one-off pre-registered study and not by this gate: see [REFERENCES-PROTOCOL.md](REFERENCES-PROTOCOL.md) for the method and [REFERENCES-RESULTS.md](REFERENCES-RESULTS.md) for the results.
+
 ## Why
 
 PubCrawl's pitch is verifiability: every result is a thin wrapper over an
