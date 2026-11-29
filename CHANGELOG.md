@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.10.5] — 2026-11-29
+
+### Fixed
+
+- `get_abstract` and `format_citation` returned numeric character entities as written, so an abstract read `(n&#xa0;=&#xa0;6)` and an accented author name read `Garc&#xed;a`. PubMed writes every character outside ASCII this way. They are now decoded. `get_full_text` decodes them too, though PMC rarely uses them.
+
 ## [2.10.4] — 2026-11-29
 
 The two `check_references` fixes change the code the benchmark measured. The benchmark figures stay attached to 2.10.3; see the deviations log in `benchmark/REFERENCES-PROTOCOL.md`.
@@ -241,7 +247,8 @@ The `check_references` code in this release is the code the benchmark measured: 
 ### Added
 - Initial release: PubMed literature tools — `search_pubmed`, `get_abstract`, `get_full_text`, `find_related`, `format_citation`, and `trending_papers`.
 
-[Unreleased]: https://github.com/nickjlamb/pubcrawl/compare/v2.10.4...HEAD
+[Unreleased]: https://github.com/nickjlamb/pubcrawl/compare/v2.10.5...HEAD
+[2.10.5]: https://github.com/nickjlamb/pubcrawl/compare/v2.10.4...v2.10.5
 [2.10.4]: https://github.com/nickjlamb/pubcrawl/compare/v2.10.3...v2.10.4
 [2.10.3]: https://github.com/nickjlamb/pubcrawl/compare/v2.10.2...v2.10.3
 [2.10.2]: https://github.com/nickjlamb/pubcrawl/compare/v2.10.1...v2.10.2

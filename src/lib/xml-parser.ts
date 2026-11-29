@@ -1,10 +1,10 @@
 import { XMLParser } from "fast-xml-parser";
 
-const parser = new XMLParser({
+const PARSER_OPTIONS = {
   ignoreAttributes: false,
   attributeNamePrefix: "@_",
   textNodeName: "#text",
-  isArray: (name) => {
+  isArray: (name: string) => {
     const arrayTags = [
       "PubmedArticle",
       "Author",
@@ -35,7 +35,18 @@ const parser = new XMLParser({
     return arrayTags.includes(name);
   },
   trimValues: true,
-});
+};
+
+const parser = new XMLParser(PARSER_OPTIONS);
+
+/**
+ * PubMed writes every character outside ASCII as a numeric entity (`&#xa0;`,
+ * `&#x2013;`, `&#xe9;`). The parser decodes only the five XML entities unless
+ * told otherwise, so "(n&#xa0;=&#xa0;6)" and "Garc&#xed;a" reached the reader as
+ * written. `htmlEntities` decodes numeric entities too, once, so `&amp;#946;`
+ * stays the text "&#946;".
+ */
+const proseParser = new XMLParser({ ...PARSER_OPTIONS, htmlEntities: true });
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function parseXml(xml: string): any {
@@ -79,12 +90,13 @@ export function flattenInlineMarkup(xml: string, options: InlineMarkupOptions = 
 }
 
 /**
- * Parse article XML whose titles, abstract or body text will be shown to the reader.
+ * Parse article XML whose titles, abstract or body text will be shown to the reader:
+ * inline formatting removed first, and numeric character entities decoded.
  * Use this, not `parseXml`, for anything that returns prose from PubMed or PMC.
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function parseProseXml(xml: string, options: InlineMarkupOptions = {}): any {
-  return parser.parse(flattenInlineMarkup(xml, options));
+  return proseParser.parse(flattenInlineMarkup(xml, options));
 }
 
 export function extractText(node: unknown): string {
