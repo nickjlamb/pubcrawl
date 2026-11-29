@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.10.3] — 2026-11-29
+
+The `check_references` code in this release is the code the benchmark measured: `src/` is unchanged since the `references-benchmark-freeze` tag.
+
 ### Added
 - **Benchmark results for `check_references`** ([benchmark/REFERENCES-RESULTS.md](benchmark/REFERENCES-RESULTS.md)). A pre-registered study on 70 held-out PMC papers with 3,514 references: coverage 91.4%, 2.0 flags per 1,000 references, 5 of 7 flags a real identifier problem and 2 tool errors, 1 wrong match in 100 audited passes, 197 of 200 injected faults returned as expected, and no status changed between two runs a day apart. None of the flagged references proved not to exist, and the test on real fabricated references has not been run. The README's reference-checks paragraph now carries these figures in place of "no accuracy figure is published".
 
@@ -227,7 +231,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Initial release: PubMed literature tools — `search_pubmed`, `get_abstract`, `get_full_text`, `find_related`, `format_citation`, and `trending_papers`.
 
-[Unreleased]: https://github.com/nickjlamb/pubcrawl/compare/v2.10.2...HEAD
+[Unreleased]: https://github.com/nickjlamb/pubcrawl/compare/v2.10.3...HEAD
+[2.10.3]: https://github.com/nickjlamb/pubcrawl/compare/v2.10.2...v2.10.3
 [2.10.2]: https://github.com/nickjlamb/pubcrawl/compare/v2.10.1...v2.10.2
 [2.10.1]: https://github.com/nickjlamb/pubcrawl/compare/v2.10.0...v2.10.1
 [2.10.0]: https://github.com/nickjlamb/pubcrawl/compare/v2.9.0...v2.10.0
