@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- `get_abstract` and `format_citation` returned numeric character entities as written, so an abstract read "(n&#xa0;=&#xa0;6)" and an accented author name read "Garc&#xed;a". PubMed writes every character outside ASCII this way. They are now decoded. `get_full_text` decodes them too, though PMC rarely uses them.
+- `get_abstract` and `format_citation` returned numeric character entities as written, so an abstract read `(n&#xa0;=&#xa0;6)` and an accented author name read `Garc&#xed;a`. PubMed writes every character outside ASCII this way. They are now decoded. `get_full_text` decodes them too, though PMC rarely uses them.
 
 ## [2.10.4] — 2026-11-29
 
