@@ -242,7 +242,9 @@ status for 40 of 40 injected faults and 8 of 8 near-neighbour faults.
 ## What is next
 
 - Fix the two tool errors: normalise typographic hyphens in DOIs, and stop a
-  trademark sign from joining a word.
+  trademark sign from joining a word. *Done in 2.10.4.* Every figure in this file
+  is from the code released as 2.10.3 and is unchanged; the fixes and the
+  regression check made after them are in the protocol's deviations log.
 - Phase 2: a set of PMC papers with documented fabricated references, to measure
   what share of real fabricated references carry an identifier and are caught.
 - A second annotator on the flags, for an agreement figure.
