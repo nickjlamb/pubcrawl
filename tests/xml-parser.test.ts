@@ -271,4 +271,24 @@ describe("parseProseXml", () => {
       { title: "Results in Mus musculus", content: "Shh was upstream of Hoxb8 (Figure 1).^3" },
     ]);
   });
+
+  // Regression: PubMed writes non-ASCII characters as numeric entities, and they reached the
+  // reader undecoded (PMID 40496542: "(&#xa0;=&#xa0;6) isolates").
+  it("decodes numeric character entities in text and author names", () => {
+    const parsed = parseProseXml(
+      `<Article><ArticleTitle>&#x201c;Caf&#233;&#x201d; study (<i>n</i>&#xa0;=&#xa0;6): &#946;&#x2010;lactam &#8805;3 &amp; &lt;5</ArticleTitle>
+       <AuthorList><Author><LastName>Garc&#xed;a</LastName><ForeName>Jos&#xe9;</ForeName></Author></AuthorList></Article>`
+    );
+    expect(extractText(parsed.Article.ArticleTitle)).toBe("\u201cCaf\u00e9\u201d study (n\u00a0=\u00a06): \u03b2\u2010lactam \u22653 & <5");
+    expect(parseAuthors(parsed.Article.AuthorList)).toEqual(["Garc\u00eda Jos\u00e9"]);
+  });
+
+  it("decodes an entity once, so escaped markup and escaped entities stay text", () => {
+    const parsed = parseProseXml("<t>&amp;#946; and &#38;lt;i&#38;gt; and &lt;sub&gt;</t>");
+    expect(parsed.t).toBe("&#946; and &lt;i&gt; and <sub>");
+  });
+
+  it("leaves parseXml as it was: only the five XML entities", () => {
+    expect(parseXml("<t>a&#xa0;b &amp; c</t>").t).toBe("a&#xa0;b & c");
+  });
 });
