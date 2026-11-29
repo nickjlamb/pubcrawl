@@ -15,6 +15,7 @@ import {
   recordFromSummary,
   recordFromCrossref,
   citationLine,
+  TITLE_MATCH_THRESHOLD,
   type ParsedReference,
   type CandidateRecord,
 } from "../src/lib/references.js";
@@ -184,6 +185,19 @@ describe("normaliseDoi", () => {
     expect(normaliseDoi("10.1016/S0140-6736(26)00603-3")).toBe("10.1016/S0140-6736(26)00603-3");
   });
 
+  // Regression from the held-out benchmark run: a DOI printed with U+2010 was looked up as
+  // printed, matched nothing, and the reference was reported as carrying a wrong DOI.
+  it("reads typographic hyphens and dashes as the plain hyphen", () => {
+    expect(normaliseDoi("10.1002/pbc‐25388")).toBe("10.1002/pbc-25388");
+    expect(normaliseDoi("https://doi.org/10.1016/S0140–6736(26)00603‑3.")).toBe("10.1016/S0140-6736(26)00603-3");
+    expect(normaliseDoi("10.1000/a−b—c－d")).toBe("10.1000/a-b-c-d");
+  });
+
+  it("leaves a DOI with plain hyphens and other punctuation as it is", () => {
+    expect(normaliseDoi("10.1002/(SICI)1097-0142(19990101)85:1<1::AID-CNCR1>3.0.CO;2-L")).toBe("10.1002/(SICI)1097-0142(19990101)85:1<1::AID-CNCR1>3.0.CO;2-L");
+    expect(normaliseDoi("10.1000/under_score.dot")).toBe("10.1000/under_score.dot");
+  });
+
   it("rejects text that is not a DOI", () => {
     expect(normaliseDoi("PMC1234567")).toBe("");
     expect(normaliseDoi("")).toBe("");
@@ -204,6 +218,21 @@ describe("title comparison", () => {
   it("reads subscripts in a Crossref title as part of the word", () => {
     expect(titleSimilarity("Photo-oxidation of cyanide in aqueous solution by the UV/H2O2 process", "Photo‐oxidation of cyanide in aqueous solution by the UV/H<sub>2</sub>O<sub>2</sub> process")).toBe(1);
     expect(titleTokens("TiO<sub>2</sub> <i>in vivo</i>")).toEqual(["tio2", "in", "vivo"]);
+  });
+
+  // Regression from the held-out benchmark run: "PedsQL™" was read as the word "pedsqltm", the
+  // pair scored about 0.74 and a correct identifier was flagged.
+  it("does not join a trademark sign to the word before it", () => {
+    const cited = "Utility Scores from the PedsQL Generic Core Scales";
+    const record = "Mapping EQ-5D utility scores from the PedsQL™ generic core scales";
+    expect(titleTokens("PedsQL™ generic")).toEqual(["pedsql", "generic"]);
+    expect(titleTokens("Zometa® and Visa℠")).toEqual(["zometa", "and", "visa"]);
+    expect(titleTokens("PedsQL<sup>TM</sup> 4.0 and Zometa<sup>®</sup>")).toEqual(["pedsql", "4", "0", "and", "zometa"]);
+    expect(titleSimilarity(cited, record)).toBeGreaterThanOrEqual(TITLE_MATCH_THRESHOLD);
+  });
+
+  it("keeps other superscripts and the letters TM inside a word", () => {
+    expect(titleTokens("<sup>99m</sup>Tc-HTML ATM kinase")).toEqual(["99mtc", "html", "atm", "kinase"]);
   });
 
   it("ignores word order, which inline markup can change", () => {

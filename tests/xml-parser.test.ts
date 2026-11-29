@@ -12,6 +12,8 @@ import {
   parseTableCaptions,
   countReferences,
   parseSplSections,
+  flattenInlineMarkup,
+  parseProseXml,
 } from "../src/lib/xml-parser.js";
 
 describe("extractText", () => {
@@ -212,5 +214,61 @@ describe("parseXml isArray behaviour", () => {
       "<PubmedArticleSet><PubmedArticle><x>1</x></PubmedArticle></PubmedArticleSet>"
     );
     expect(Array.isArray(parsed.PubmedArticleSet.PubmedArticle)).toBe(true);
+  });
+});
+
+// Regression: PubMed and PMC mark italics, subscripts and superscripts with child elements,
+// and every word inside one was dropped from titles, abstracts and full text
+// (PMID 40496542: "Detection ofandalong the Fish Value Chain").
+describe("flattenInlineMarkup", () => {
+  it("keeps the words inside PubMed and JATS formatting tags", () => {
+    expect(flattenInlineMarkup("Detection of <i>Salmonella</i> and <i>Escherichia coli</i> along")).toBe("Detection of Salmonella and Escherichia coli along");
+    expect(flattenInlineMarkup('upstream of <italic toggle="yes">Hoxb8</italic> and <bold>Shh</bold>')).toBe("upstream of Hoxb8 and Shh");
+  });
+
+  it("writes subscripts as part of the word", () => {
+    expect(flattenInlineMarkup("H<sub>2</sub>O<sub>2</sub> and IC<sub>50</sub>")).toBe("H2O2 and IC50");
+  });
+
+  it("writes superscripts plainly by default and with a caret when asked", () => {
+    expect(flattenInlineMarkup("<sup>18</sup>F-FDG")).toBe("18F-FDG");
+    expect(flattenInlineMarkup("10<sup>6</sup> cells per m<sup>2</sup>", { superscript: "caret" })).toBe("10^6 cells per m^2");
+    expect(flattenInlineMarkup("a<sup> </sup>b", { superscript: "caret" })).toBe("ab");
+  });
+
+  it("keeps cross-reference and link text only when asked", () => {
+    const xml = 'see <xref ref-type="fig" rid="f2">Figure 2</xref> at <ext-link xlink:href="https://example.org">example.org</ext-link>';
+    expect(flattenInlineMarkup(xml)).toBe(xml);
+    expect(flattenInlineMarkup(xml, { links: true })).toBe("see Figure 2 at example.org");
+  });
+
+  it("leaves structural tags whose names start the same way", () => {
+    const xml = "<body><sub-article><uri>x</uri><bio>y</bio></sub-article></body>";
+    expect(flattenInlineMarkup(xml)).toBe(xml);
+  });
+});
+
+describe("parseProseXml", () => {
+  it("returns a PubMed title and abstract with their italic and subscript words", () => {
+    const parsed = parseProseXml(
+      `<Article><ArticleTitle>Effects of <i>Escherichia coli</i> on H<sub>2</sub>O<sub>2</sub> in mice.</ArticleTitle>
+       <Abstract><AbstractText Label="RESULTS"><i>E. coli</i> was isolated from 41 (33.88%) at 10<sup>6</sup> CFU.</AbstractText></Abstract></Article>`,
+      { superscript: "caret" }
+    );
+    expect(extractText(parsed.Article.ArticleTitle)).toBe("Effects of Escherichia coli on H2O2 in mice.");
+    expect(parseAbstractSections(parsed.Article.Abstract)).toEqual([
+      { label: "RESULTS", text: "E. coli was isolated from 41 (33.88%) at 10^6 CFU." },
+    ]);
+  });
+
+  it("returns JATS section titles and paragraphs with their italic words and references", () => {
+    const parsed = parseProseXml(
+      `<body><sec><title>Results in <italic>Mus musculus</italic></title>
+       <p><italic>Shh</italic> was upstream of <italic>Hoxb8</italic> (<xref ref-type="fig" rid="f1">Figure 1</xref>).<sup><xref ref-type="bibr" rid="r3">3</xref></sup></p></sec></body>`,
+      { superscript: "caret", links: true }
+    );
+    expect(parseJatsSections(parsed.body)).toEqual([
+      { title: "Results in Mus musculus", content: "Shh was upstream of Hoxb8 (Figure 1).^3" },
+    ]);
   });
 });

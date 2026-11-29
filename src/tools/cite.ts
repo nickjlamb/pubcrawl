@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { efetch } from "../lib/ncbi.js";
-import { parseXml, parseAuthors, extractText } from "../lib/xml-parser.js";
+import { parseProseXml, parseAuthors, extractText } from "../lib/xml-parser.js";
 import { statusFromPubmedXml } from "../lib/publication-status.js";
 import { nothingFound } from "../lib/outcome.js";
 
@@ -150,7 +150,7 @@ export function registerCiteTool(server: McpServer): void {
     async (params) => {
       try {
         const xml = await efetch({ id: params.pmid, rettype: "xml" });
-        const parsed = parseXml(xml);
+        const parsed = parseProseXml(xml);
 
         const articles = parsed.PubmedArticleSet?.PubmedArticle;
         if (!articles || (Array.isArray(articles) && articles.length === 0)) {

@@ -3,7 +3,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { efetch, esummary, pmidToPmcid } from "../lib/ncbi.js";
 import { statusFromSummary, type PublicationStatus } from "../lib/publication-status.js";
 import {
-  parseXml,
+  parseProseXml,
   parseJatsSections,
   parseFigureCaptions,
   parseTableCaptions,
@@ -72,7 +72,7 @@ export function registerFullTextTool(server: McpServer): void {
           rettype: "xml",
         });
 
-        const parsed = parseXml(xml);
+        const parsed = parseProseXml(xml, { superscript: "caret", links: true });
         const pmcArticle = parsed["pmc-articleset"]?.article ?? parsed.article;
 
         if (!pmcArticle) {
