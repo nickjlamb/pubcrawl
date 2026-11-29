@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Benchmark results for `check_references`** ([benchmark/REFERENCES-RESULTS.md](benchmark/REFERENCES-RESULTS.md)). A pre-registered study on 70 held-out PMC papers with 3,514 references: coverage 91.4%, 2.0 flags per 1,000 references, 5 of 7 flags a real identifier problem and 2 tool errors, 1 wrong match in 100 audited passes, 197 of 200 injected faults returned as expected, and no status changed between two runs a day apart. None of the flagged references proved not to exist, and the test on real fabricated references has not been run. The README's reference-checks paragraph now carries these figures in place of "no accuracy figure is published".
+
 ### Changed
 - **`check_references` is stricter about what counts as the same paper.** These changes come from the development run of the benchmark (`benchmark/REFERENCES-PROTOCOL.md`), which is where the evidence is recorded.
   - A work found by searching for a title is offered as the cited work (`wrong_identifier`, with `found`) only when the titles overlap almost completely (0.9), with no credit for a short title sitting inside a longer one. Before, a different paper on the same subject, or one with a short generic title such as "Maturity Onset Diabetes in the Young", could be offered: six of eight test cases built to probe this were wrongly matched, and none is now.
