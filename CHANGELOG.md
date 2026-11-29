@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.10.4] — 2026-11-29
+
+The two `check_references` fixes change the code the benchmark measured. The benchmark figures stay attached to 2.10.3; see the deviations log in `benchmark/REFERENCES-PROTOCOL.md`.
+
+### Fixed
+
+- `get_abstract`, `get_full_text` and `format_citation` dropped every word set in italics, subscript or superscript, so "Detection of *Salmonella* and *Escherichia coli* along the fish value chain" came back as "Detection ofandalong the fish value chain", in titles, abstracts and body text alike. The words are now kept. Subscripts join the word (H2O2). Superscripts are written with a caret in abstracts and full text (10^6, km^2) and plainly in citations (18F-FDG). `get_full_text` also keeps the text of cross-references and links ("Figure 1", "[2, 3]"), which it used to drop.
+- `check_references`: a DOI printed with a typographic hyphen or dash (U+2010 and similar) is now looked up with a plain hyphen. It was looked up as printed, matched nothing, and a correct reference was reported as carrying a wrong DOI. Found by the benchmark's held-out run.
+- `check_references`: a trademark sign (™, ®, ℠, or `<sup>TM</sup>`) no longer joins the word before it when titles are compared. "PedsQL™" was read as "pedsqltm", which took a correct match under the threshold. Found by the benchmark's held-out run.
+
 ## [2.10.3] — 2026-11-29
 
 The `check_references` code in this release is the code the benchmark measured: `src/` is unchanged since the `references-benchmark-freeze` tag.
@@ -231,7 +241,8 @@ The `check_references` code in this release is the code the benchmark measured: 
 ### Added
 - Initial release: PubMed literature tools — `search_pubmed`, `get_abstract`, `get_full_text`, `find_related`, `format_citation`, and `trending_papers`.
 
-[Unreleased]: https://github.com/nickjlamb/pubcrawl/compare/v2.10.3...HEAD
+[Unreleased]: https://github.com/nickjlamb/pubcrawl/compare/v2.10.4...HEAD
+[2.10.4]: https://github.com/nickjlamb/pubcrawl/compare/v2.10.3...v2.10.4
 [2.10.3]: https://github.com/nickjlamb/pubcrawl/compare/v2.10.2...v2.10.3
 [2.10.2]: https://github.com/nickjlamb/pubcrawl/compare/v2.10.1...v2.10.2
 [2.10.1]: https://github.com/nickjlamb/pubcrawl/compare/v2.10.0...v2.10.1

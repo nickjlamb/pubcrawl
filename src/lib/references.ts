@@ -153,9 +153,22 @@ function clean(text: string): string {
   return text.replace(/\s+/g, " ").trim();
 }
 
-/** A DOI without resolver prefix, surrounding punctuation or case differences in the prefix. */
+/**
+ * Hyphens and dashes that typesetting puts where a DOI has a plain hyphen:
+ * U+2010 to U+2015, the minus sign, and the small and full-width forms.
+ */
+const TYPOGRAPHIC_HYPHENS = /[‐-―−﹘﹣－]/g;
+
+/**
+ * A DOI without resolver prefix, surrounding punctuation or typographic hyphens.
+ *
+ * A paper can print "10.1002/pbc‐25388" with U+2010. Registered DOIs use the plain
+ * hyphen, so the printed string matches nothing and a correct reference was
+ * reported as carrying a wrong DOI.
+ */
 export function normaliseDoi(raw: string): string {
-  let doi = raw.trim().replace(/^(https?:\/\/)?(dx\.)?doi\.org\//i, "").replace(/^doi:\s*/i, "");
+  let doi = raw.trim().replace(TYPOGRAPHIC_HYPHENS, "-");
+  doi = doi.replace(/^(https?:\/\/)?(dx\.)?doi\.org\//i, "").replace(/^doi:\s*/i, "");
   doi = doi.replace(/[\s.,;:)\]>"']+$/, "");
   return /^10\.\d{4,9}\/\S+$/.test(doi) ? doi : "";
 }
@@ -307,6 +320,11 @@ export function titleTokens(title: string): string[] {
   const plain = decodeEntities(title)
     // Subscript and superscript tags sit inside a word (Crossref: H<sub>2</sub>O<sub>2</sub>), so they
     // are removed without leaving a gap; any other tag separates words.
+    // A trademark sign is not part of the word it follows. NFKD below turns ™ into "TM", so
+    // "PedsQL™" became the word "pedsqltm" and no longer matched "PedsQL". Taken out first,
+    // with the superscript spelling some records use (PedsQL<sup>TM</sup>).
+    .replace(/<sup(?:\s[^<>]*)?>\s*(?:TM|SM|[™®℠])\s*<\/sup>/g, " ")
+    .replace(/[™®℠]/g, " ")
     .replace(/<\/?su[bp](?:\s[^<>]*)?>/gi, "")
     .replace(/<[^>]*>/g, " ")
     // PubMed writes subscripts and superscripts in brackets: H(2)O(2), Cu(2+). Papers cite H2O2, Cu2+.

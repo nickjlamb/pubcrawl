@@ -1,6 +1,6 @@
 {
   "name": "@pharmatools/pubcrawl",
-  "version": "2.10.3",
+  "version": "2.10.4",
   "description": "MCP server for PubMed & Europe PMC literature search, US/UK drug labelling, and clinical trials — built by PharmaTools.AI",
   "mcpName": "io.github.nickjlamb/pubcrawl",
   "author": "PharmaTools.AI",
@@ -39,6 +39,7 @@
     "bench:refs": "node benchmark/references/run.mjs",
     "bench:refs:audit": "node benchmark/references/audit-sample.mjs",
     "bench:refs:adjudicated": "node benchmark/references/adjudicated.mjs",
+    "bench:refs:regression": "node benchmark/references/regression.mjs",
     "lint": "eslint .",
     "prepublishOnly": "npm run build",
     "toolspec": "node scripts/toolspec.mjs"

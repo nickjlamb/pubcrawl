@@ -2,7 +2,7 @@ import { z } from "zod";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { efetch } from "../lib/ncbi.js";
 import {
-  parseXml,
+  parseProseXml,
   parseAuthors,
   parseAbstractSections,
   parseMeshTerms,
@@ -27,7 +27,7 @@ export function registerAbstractTool(server: McpServer): void {
     async (params) => {
       try {
         const xml = await efetch({ id: params.pmid, rettype: "xml" });
-        const parsed = parseXml(xml);
+        const parsed = parseProseXml(xml, { superscript: "caret" });
 
         const articles = parsed.PubmedArticleSet?.PubmedArticle;
         if (!articles || (Array.isArray(articles) && articles.length === 0)) {

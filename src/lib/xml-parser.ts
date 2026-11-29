@@ -42,6 +42,51 @@ export function parseXml(xml: string): any {
   return parser.parse(xml);
 }
 
+const FORMATTING_TAGS = /<\/?(?:i|b|u|italic|bold|sc|underline|monospace|roman|overline|strike|named-content|styled-content)(?:\s[^<>]*)?>/g;
+const LINK_TAGS = /<\/?(?:xref|ext-link|uri|email|abbrev)(?:\s[^<>]*)?>/g;
+const SUB_TAGS = /<\/?sub(?:\s[^<>]*)?>/g;
+const SUP_OPEN = /<sup(?:\s[^<>]*)?>/g;
+const EMPTY_SUP = /<sup(?:\s[^<>]*)?>\s*<\/sup>/g;
+
+export interface InlineMarkupOptions {
+  /**
+   * How superscript text joins the word before it. `plain` writes it straight on
+   * ("<sup>18</sup>F" → "18F"), which suits a citation. `caret` marks it
+   * ("10<sup>6</sup>" → "10^6"), which is needed wherever numbers are read:
+   * written plainly, 10 to the power 6 becomes 106.
+   */
+  superscript?: "plain" | "caret";
+  /** Also keep the text of cross-references and links (`xref`, `ext-link`, `uri`, `email`, `abbrev`). */
+  links?: boolean;
+}
+
+/**
+ * Remove inline formatting tags from PubMed or JATS XML, keeping the text inside them.
+ *
+ * The parser hands back an element's own text and its children separately, and
+ * `extractText` returns only the own text when there is any. So
+ * "Detection of <i>Salmonella</i> and <i>Escherichia coli</i> along the chain"
+ * came out as "Detection ofandalong the chain": everything in italics, subscript
+ * or superscript was lost. Taking the tags out before parsing leaves the sentence
+ * as the authors wrote it.
+ */
+export function flattenInlineMarkup(xml: string, options: InlineMarkupOptions = {}): string {
+  let out = xml.replace(FORMATTING_TAGS, "");
+  if (options.links) out = out.replace(LINK_TAGS, "");
+  out = out.replace(SUB_TAGS, "").replace(EMPTY_SUP, "");
+  out = out.replace(SUP_OPEN, options.superscript === "caret" ? "^" : "").replace(/<\/sup>/g, "");
+  return out;
+}
+
+/**
+ * Parse article XML whose titles, abstract or body text will be shown to the reader.
+ * Use this, not `parseXml`, for anything that returns prose from PubMed or PMC.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function parseProseXml(xml: string, options: InlineMarkupOptions = {}): any {
+  return parser.parse(flattenInlineMarkup(xml, options));
+}
+
 export function extractText(node: unknown): string {
   if (typeof node === "string") return node;
   if (typeof node === "number") return String(node);

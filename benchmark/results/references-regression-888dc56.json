@@ -1,0 +1,85 @@
+{
+  "purpose": "Regression check after a change to the code under test. Not a benchmark run: no figure here replaces a registered result.",
+  "registered_run": false,
+  "protocol": "benchmark/REFERENCES-PROTOCOL.md",
+  "baseline": {
+    "file": "benchmark/results/references-held-out-run1.json",
+    "commit": "1c68f0399e36a97b39e97f8e1be6f640e187fa8c",
+    "set": "held-out",
+    "run": 1
+  },
+  "started_on": "2026-11-29T16:52:44.204Z",
+  "finished_on": "2026-11-29T16:58:42.973Z",
+  "code": {
+    "commit": "888dc56c92638607a6bed4ca0446e72e5b95e47a",
+    "uncommitted_changes": false,
+    "node": "v22.23.5"
+  },
+  "injected_faults": {
+    "compared": 218,
+    "same": 217,
+    "changed": [],
+    "lookup_differences": [
+      {
+        "key": "F094",
+        "expected": "not_found",
+        "citation": "Jongeneel 1986. Perivascular adipose tissue adiponectin regulates saphenous vein graft remodelling after coronary bypass surgery. J. Virol.",
+        "baseline": {
+          "status": "not_checked",
+          "not_checked_reason": "lookup_failed"
+        },
+        "now": {
+          "status": "not_found"
+        }
+      }
+    ],
+    "with_expected_status": {
+      "main": {
+        "baseline": 197,
+        "now": 198,
+        "of": 200
+      },
+      "near_neighbour": {
+        "baseline": 18,
+        "now": 18,
+        "of": 18
+      }
+    }
+  },
+  "control": {
+    "papers": 70,
+    "papers_failed": [],
+    "references_now": 3514,
+    "compared": 3514,
+    "same": 3512,
+    "changed": [
+      {
+        "key": "PMC7882979#26",
+        "citation": "Galloway 2007. The reliability of citizen science: A case study of Oregon white oak stand surveys. Wildlife Society Bulletin",
+        "baseline": {
+          "status": "wrong_identifier",
+          "found": {
+            "doi": "10.2193/0091-7648(2006)34[1425:trocsa]2.0.co;2",
+            "title": "The Reliability of Citizen Science: A Case Study of Oregon White Oak Stand Surveys"
+          }
+        },
+        "now": {
+          "status": "resolved",
+          "matched_by": "doi"
+        }
+      },
+      {
+        "key": "PMC4897905#18",
+        "citation": "Kamran 2014. Utility Scores from the PedsQL Generic Core Scales. PharmacoEconomics",
+        "baseline": {
+          "status": "not_found"
+        },
+        "now": {
+          "status": "resolved",
+          "matched_by": "pmid"
+        }
+      }
+    ],
+    "lookup_differences": []
+  }
+}
