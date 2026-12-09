@@ -13,7 +13,6 @@
       .wm { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-weight: 800; }
       .tag { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-weight: 500; }
       .mono { font-family: "SFMono-Regular", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; font-weight: 500; }
-      .pill { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-weight: 600; }
     </style>
   </defs>
 
@@ -27,12 +26,9 @@
     <line x1="1000" y1="96" x2="1000" y2="224"/>
   </g>
   <g>
-    <circle cx="1000" cy="96"  r="26" fill="#EDE9FE"/>
-    <circle cx="1080" cy="160" r="26" fill="#DDD6FE"/>
-    <circle cx="1000" cy="224" r="26" fill="#EDE9FE"/>
-    <text x="1000" y="103" text-anchor="middle" class="pill" font-size="24" fill="#5B21B6">P</text>
-    <text x="1080" y="167" text-anchor="middle" class="pill" font-size="24" fill="#5B21B6">L</text>
-    <text x="1000" y="231" text-anchor="middle" class="pill" font-size="24" fill="#5B21B6">T</text>
+    <circle cx="1000" cy="96"  r="18" fill="#EDE9FE"/>
+    <circle cx="1080" cy="160" r="18" fill="#DDD6FE"/>
+    <circle cx="1000" cy="224" r="18" fill="#EDE9FE"/>
   </g>
 
   <!-- wordmark -->
