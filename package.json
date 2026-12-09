@@ -12,7 +12,8 @@
   },
   "files": [
     "dist",
-    "server.json"
+    "server.json",
+    "skills"
   ],
   "keywords": [
     "mcp",

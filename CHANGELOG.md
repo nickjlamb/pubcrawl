@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Two skills in `skills/`, written to the Agent Skills format so they can be served over MCP once PubCrawl moves to the 2026-07-28 protocol: `check-claim-against-full-text` (verify a claim against a paper's PMC full text, with the abstract as a labelled fallback) and `verify-reference-list` (run `check_references` and report its verdicts without overstating them). They are not served yet.
+
 ## [2.10.5] — 2026-11-29
 
 ### Fixed
