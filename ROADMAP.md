@@ -23,7 +23,7 @@ This is a living document, not a commitment. Priorities shift with feedback; [op
 
 - **EMA / EPAR labelling** — add the EU centralised label to complement the US + UK `compare_labels`
 - **MCP resources** — expose abstracts, trials, and labels as addressable resources the model can re-reference
-- **MCP prompts** — packaged workflows (e.g. "literature review on X" chaining search → abstracts → related → citations)
+- **More skills** — packaged workflows served over MCP. The first two (claim check against full text, reference-list verification) shipped in 2.11; next: comparing US and UK labels, and looking up trial evidence
 - **Citation graph** — forward/backward citations via Europe PMC or OpenCitations
 - **Structured full-text extraction** — pull specific sections (methods, results) rather than the whole article
 
