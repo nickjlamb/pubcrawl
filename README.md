@@ -19,7 +19,7 @@ _A peer-reviewed pub crawl through the literature — the label — and the tria
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-[Quick start](#-quick-start-60-seconds) · [Tools](#-tools) · [Examples](#-examples) · [Architecture](#-architecture) · [Self-hosting](#-run-in-your-own-environment) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+[Quick start](#-quick-start-60-seconds) · [Tools](#-tools) · [Skills](#-skills) · [Examples](#-examples) · [Architecture](#-architecture) · [Self-hosting](#-run-in-your-own-environment) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -47,6 +47,7 @@ A cardiovascular claim that is on-label in the US promotes an unlicensed indicat
 ### Everything else
 
 - 🔬 **15 tools** across literature, drug labelling, and clinical trials
+- 🧭 **2 skills** served over MCP: check a claim against a paper's full text, and verify a reference list ([details](#-skills))
 - 🧾 **Verifiable by design** — results link back to DailyMed, the eMC, PubMed, and ClinicalTrials.gov
 - 🚩 **Retraction flags** — every literature result says whether the article has been retracted, and lists retraction, expression-of-concern and erratum notices
 - 📰 **Preprints** via Europe PMC — surface work ahead of formal publication
@@ -210,7 +211,7 @@ Without a key, PubMed requests are limited to 3/second. A free key raises this t
 
 ### HTTP transport
 
-PubCrawl also ships a stateless Streamable HTTP transport for hosted and browser-based clients:
+PubCrawl also ships a stateless Streamable HTTP transport for hosted and browser-based clients. Both transports serve 2025-era clients and 2026-07-28 clients.
 
 ```bash
 npm run start:http   # serves POST /mcp and GET /health on PORT (default 3000)
@@ -283,7 +284,7 @@ Agents running in Google Cloud should call the service as their own service acco
 | `HOST` | `0.0.0.0` | Interface to bind. |
 | `NCBI_API_KEY` | none | Raises PubMed's limit from 3 to 10 requests per second. |
 | `PUBCRAWL_ALLOWED_ORIGINS` | `*` | Comma-separated browser origins allowed to call the server. When set, requests from any other origin are refused with 403. Requests with no `Origin` header, such as server-side agents, are unaffected. |
-| `PUBCRAWL_USAGE_LOG` | on | Set to `off` to stop the one-line JSON usage logs: one per MCP connection (client name, version and daily count) and one per tool call (tool name, success, duration and daily counts). |
+| `PUBCRAWL_USAGE_LOG` | on | Set to `off` to stop the one-line JSON usage logs: one per MCP connection (client name, version, protocol revision and daily count) and one per tool call (tool name, success, duration and daily counts). |
 
 ### Network egress
 
@@ -319,7 +320,8 @@ Highlights of what's planned — see [`ROADMAP.md`](ROADMAP.md) for the full lis
 - `get_adverse_events` — openFDA FAERS adverse-event lookups
 - EMA / EPAR labelling to complement the US + UK `compare_labels`
 - MeSH query helper for sharper PubMed searches
-- MCP **resources** & **prompts** for common review workflows
+- MCP **resources**: abstracts, trials and labels the model can re-reference
+- More **skills**: comparing US and UK labels, and looking up trial evidence
 
 Ideas welcome — [open an issue](https://github.com/nickjlamb/pubcrawl/issues/new/choose).
 
