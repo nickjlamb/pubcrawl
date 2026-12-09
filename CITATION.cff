@@ -10,7 +10,7 @@ doi: "10.5281/zenodo.22101559"
 repository-code: "https://github.com/nickjlamb/pubcrawl"
 url: "https://www.pharmatools.ai/pubcrawl"
 license: MIT
-version: 2.11.0
+version: 2.11.1
 date-released: 2026-12-09
 keywords:
   - model context protocol

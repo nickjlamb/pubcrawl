@@ -29,6 +29,9 @@ the full text wherever PubMed Central has it, and say plainly when it does not.
    - If it reports that no PMC full text is available, fall back to the abstract
      from step 2, and label every verdict **checked against abstract only**. Ask
      the user for the PDF if the check matters.
+   - If the user attaches the paper (a PDF or pasted text), check against that
+     in the same way and say so. First confirm it is the published version:
+     journal, year, volume and pages should match the PubMed record from step 2.
    - **Check it is the same version.** Compare the `title` from `get_full_text`
      with the PubMed title from step 2. PMC sometimes holds an earlier version
      (a preliminary report, preprint or author manuscript) whose numbers differ
@@ -57,7 +60,11 @@ the full text wherever PubMed Central has it, and say plainly when it does not.
      with") against what the paper actually reports.
 
 6. **Give a verdict for each claim:**
-   - **Supported**: every element matches the text.
+   - **Supported**: every element matches the text. A claim is Supported only
+     when every element in step 5 was confirmed in the text you read. If the
+     figure matches but an element cannot be confirmed (the denominator, the
+     population, the timepoint), the verdict is **Partly supported**, naming the
+     element left unconfirmed, even when the abstract is all you had.
    - **Partly supported**: the core finding matches but an element differs. Say
      which one, and give the wording the source would support.
    - **Not supported**: the paper does not contain the statement.
@@ -66,6 +73,14 @@ the full text wherever PubMed Central has it, and say plainly when it does not.
      `get_full_text` returns table and figure *captions*, not the cells or
      plotted values, so a number that sits only in a table body cannot be
      confirmed this way. Say so and ask for the PDF.
+
+7. **When the paper disagrees with itself** (the abstract, Results text,
+   tables or Discussion give different figures for the same result), do not
+   pick one silently. Report every figure and where it appears, say which one
+   the paper's own data support and why (for example, a table's counts that
+   work out to one of the figures), and recommend which location to cite. The
+   verdict is at best **Partly supported**, and the discrepancy goes in the
+   notes.
 
 ## Reporting
 

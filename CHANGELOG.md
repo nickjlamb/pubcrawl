@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.11.1] — 2026-12-09
+
+Changes to the `check-claim-against-full-text` skill after testing it on the SCORPION trial (Fagotti et al. 2020), which has no full text in PMC. Tools are unchanged.
+
+### Changed
+
+- A claim is **Supported** only when every element was confirmed in the text read. A figure that matches with an unconfirmed denominator, population or timepoint is **Partly supported**, even against the abstract alone. In testing, the skill called a claim Supported while doubting its denominator.
+- A paper attached by the user (PDF or pasted text) is checked the same way as PMC full text, after confirming it is the published version.
+- When a paper gives different figures for the same result in different places, the skill reports each figure and where it appears, says which one the paper's own data support, and recommends where to cite.
+
 ## [2.11.0] — 2026-12-09
 
 ### Changed
@@ -260,7 +270,8 @@ The `check_references` code in this release is the code the benchmark measured: 
 ### Added
 - Initial release: PubMed literature tools — `search_pubmed`, `get_abstract`, `get_full_text`, `find_related`, `format_citation`, and `trending_papers`.
 
-[Unreleased]: https://github.com/nickjlamb/pubcrawl/compare/v2.11.0...HEAD
+[Unreleased]: https://github.com/nickjlamb/pubcrawl/compare/v2.11.1...HEAD
+[2.11.1]: https://github.com/nickjlamb/pubcrawl/compare/v2.11.0...v2.11.1
 [2.11.0]: https://github.com/nickjlamb/pubcrawl/compare/v2.10.5...v2.11.0
 [2.10.5]: https://github.com/nickjlamb/pubcrawl/compare/v2.10.4...v2.10.5
 [2.10.4]: https://github.com/nickjlamb/pubcrawl/compare/v2.10.3...v2.10.4
