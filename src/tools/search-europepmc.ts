@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/server";
 import { europePmcErrorText, searchEuropePmc } from "../lib/europepmc.js";
 
 const schema = {
@@ -11,11 +11,13 @@ const schema = {
 };
 
 export function registerSearchEuropePmcTool(server: McpServer): void {
-  server.tool(
+  server.registerTool(
     "search_europepmc",
-    "Search Europe PMC — a broader biomedical corpus than PubMed that also indexes preprints (bioRxiv, medRxiv), patents, and agricultural/biomedical databases. Unlike search_pubmed, each result includes an abstract snippet, citation count, open-access status, and whether a preprint. Use preprintsOnly to surface work ahead of formal publication. Retracted articles are flagged.",
-    schema,
-    { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    {
+      description: "Search Europe PMC — a broader biomedical corpus than PubMed that also indexes preprints (bioRxiv, medRxiv), patents, and agricultural/biomedical databases. Unlike search_pubmed, each result includes an abstract snippet, citation count, open-access status, and whether a preprint. Use preprintsOnly to surface work ahead of formal publication. Retracted articles are flagged.",
+      inputSchema: z.object(schema),
+      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    },
     async (params) => {
       try {
         const { results, total_count } = await searchEuropePmc(params);

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/server";
 import { efetch } from "../lib/ncbi.js";
 import {
   parseProseXml,
@@ -19,11 +19,13 @@ const schema = {
 };
 
 export function registerAbstractTool(server: McpServer): void {
-  server.tool(
+  server.registerTool(
     "get_abstract",
-    "Get the full structured abstract and metadata for a PubMed article. Returns abstract sections (background, methods, results, conclusions), keywords, MeSH terms, and PMC ID. Flags retracted articles and lists retraction, expression-of-concern and erratum notices.",
-    schema,
-    { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    {
+      description: "Get the full structured abstract and metadata for a PubMed article. Returns abstract sections (background, methods, results, conclusions), keywords, MeSH terms, and PMC ID. Flags retracted articles and lists retraction, expression-of-concern and erratum notices.",
+      inputSchema: z.object(schema),
+      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    },
     async (params) => {
       try {
         const xml = await efetch({ id: params.pmid, rettype: "xml" });

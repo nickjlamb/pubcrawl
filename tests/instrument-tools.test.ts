@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { InMemoryTransport, McpServer } from "@modelcontextprotocol/server";
+import { Client } from "@modelcontextprotocol/client";
 import { z } from "zod";
 import { nothingFound } from "../src/lib/outcome.js";
 import { instrumentTools, type ToolCallInfo } from "../src/server.js";
@@ -10,17 +9,17 @@ import { instrumentTools, type ToolCallInfo } from "../src/server.js";
 async function connect(onToolCall: (info: ToolCallInfo) => void) {
   const server = new McpServer({ name: "instrument-test", version: "0.0.0" });
   instrumentTools(server, onToolCall);
-  server.tool("echo", "Echo text", { text: z.string() }, async ({ text }) => ({
+  server.registerTool("echo", { description: "Echo text", inputSchema: z.object({ text: z.string() }) }, async ({ text }) => ({
     content: [{ type: "text", text }],
   }));
-  server.tool("fails", "Returns an error result", {}, async () => ({
+  server.registerTool("fails", { description: "Returns an error result", inputSchema: z.object({}) }, async () => ({
     content: [{ type: "text", text: "upstream said no" }],
     isError: true,
   }));
-  server.tool("empty", "Looks and finds nothing", {}, async () =>
+  server.registerTool("empty", { description: "Looks and finds nothing", inputSchema: z.object({}) }, async () =>
     nothingFound({ content: [{ type: "text" as const, text: "No PMC full text available" }], isError: true }),
   );
-  server.tool("throws", "Throws", {}, async () => {
+  server.registerTool("throws", { description: "Throws", inputSchema: z.object({}) }, async () => {
     throw new Error("boom");
   });
   const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/server";
 import { efetch } from "../lib/ncbi.js";
 import { parseProseXml, parseAuthors, extractText } from "../lib/xml-parser.js";
 import { statusFromPubmedXml } from "../lib/publication-status.js";
@@ -142,11 +142,13 @@ export function formatBibtex(info: ArticleInfo): string {
 }
 
 export function registerCiteTool(server: McpServer): void {
-  server.tool(
+  server.registerTool(
     "format_citation",
-    "Format a citation for a PubMed article in APA, Vancouver, Harvard, or BibTeX style. Flags the article if it has been retracted.",
-    schema,
-    { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    {
+      description: "Format a citation for a PubMed article in APA, Vancouver, Harvard, or BibTeX style. Flags the article if it has been retracted.",
+      inputSchema: z.object(schema),
+      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    },
     async (params) => {
       try {
         const xml = await efetch({ id: params.pmid, rettype: "xml" });

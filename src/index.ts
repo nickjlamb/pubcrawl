@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 import "dotenv/config";
-import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { configureFromEnv, createPubCrawlServer } from "./server.js";
+import { serveStdio } from "@modelcontextprotocol/server/stdio";
+import { configureFromEnv, createPubCrawlServer, loadPubCrawlSkills } from "./server.js";
 
 configureFromEnv();
-const server = createPubCrawlServer();
 
 async function main() {
-  const transport = new StdioServerTransport();
-  await server.connect(transport);
+  const skills = await loadPubCrawlSkills();
+  // serveStdio pins one server from the factory per connection, for a 2025-era
+  // (initialize) or a 2026-07-28 opening alike.
+  serveStdio(() => createPubCrawlServer({ skills }), {
+    onerror: (error) => console.error("MCP stdio error:", error.message),
+  });
   console.error("PubCrawl MCP server running on stdio");
 }
 

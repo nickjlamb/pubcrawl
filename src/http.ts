@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import "dotenv/config";
-import { configureFromEnv, SERVER_VERSION } from "./server.js";
+import { configureFromEnv, loadPubCrawlSkills, SERVER_VERSION } from "./server.js";
 import { createHttpApp, parseAllowedOrigins } from "./http-app.js";
 import { installCrashGuard } from "./lib/crash-guard.js";
 
@@ -14,7 +14,8 @@ const allowedOrigins = parseAllowedOrigins(process.env.PUBCRAWL_ALLOWED_ORIGINS)
 
 const usageLog = process.env.PUBCRAWL_USAGE_LOG?.trim().toLowerCase() === "off" ? false : undefined;
 
-const httpServer = createHttpApp({ allowedOrigins, usageLog });
+const skills = await loadPubCrawlSkills();
+const httpServer = createHttpApp({ allowedOrigins, usageLog, skills });
 
 httpServer.listen(PORT, HOST, () => {
   const origins = allowedOrigins === "*" ? "any origin" : allowedOrigins.join(", ");

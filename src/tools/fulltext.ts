@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/server";
 import { efetch, esummary, pmidToPmcid } from "../lib/ncbi.js";
 import { statusFromSummary, type PublicationStatus } from "../lib/publication-status.js";
 import {
@@ -32,11 +32,13 @@ export function pmidFromArticleMeta(articleMeta: unknown): string {
 }
 
 export function registerFullTextTool(server: McpServer): void {
-  server.tool(
+  server.registerTool(
     "get_full_text",
-    "Get the full text of an open-access article from PubMed Central. Returns article sections, figure/table captions, and reference count. Flags the article if PubMed marks it as retracted. Only works for articles available in PMC.",
-    schema,
-    { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    {
+      description: "Get the full text of an open-access article from PubMed Central. Returns article sections, figure/table captions, and reference count. Flags the article if PubMed marks it as retracted. Only works for articles available in PMC.",
+      inputSchema: z.object(schema),
+      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    },
     async (params) => {
       try {
         if (!params.pmid && !params.pmcid) {

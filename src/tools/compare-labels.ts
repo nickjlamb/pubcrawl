@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/server";
 import { getUsLabel, getUkSmpc } from "@pharmatools/drug-data";
 import { cache, TTL } from "../lib/cache.js";
 import { filterSectionMap, markTruncated } from "../lib/label-mapping.js";
@@ -178,11 +178,13 @@ export async function buildCompareResult(
 }
 
 export function registerCompareLabelsTool(server: McpServer): void {
-  server.tool(
+  server.registerTool(
     "compare_labels",
-    "Compare US FDA Prescribing Information vs UK/EU SmPC for a drug side-by-side. Maps equivalent sections (e.g., US Indications ↔ UK 4.1) and returns paired verbatim content. A missing side is always explained: us_label/uk_label say whether the label was retrieved, each comparison notes why a section is null, and sections longer than max_chars are flagged truncated with next_offset (read on with get_uspi / get_smpc).",
-    schema,
-    { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    {
+      description: "Compare US FDA Prescribing Information vs UK/EU SmPC for a drug side-by-side. Maps equivalent sections (e.g., US Indications ↔ UK 4.1) and returns paired verbatim content. A missing side is always explained: us_label/uk_label say whether the label was retrieved, each comparison notes why a section is null, and sections longer than max_chars are flagged truncated with next_offset (read on with get_uspi / get_smpc).",
+      inputSchema: z.object(schema),
+      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    },
     async (params) => {
       try {
         const result = await buildCompareResult(params.drug, params.sections, defaultFetchers, {

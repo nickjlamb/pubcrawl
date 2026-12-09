@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/server";
 import { getTrialDetail } from "../lib/clinicaltrials.js";
 import { nothingFound } from "../lib/outcome.js";
 
@@ -11,11 +11,13 @@ const schema = {
 };
 
 export function registerTrialDetailTool(server: McpServer): void {
-  server.tool(
+  server.registerTool(
     "get_trial",
-    "Get detailed information about a specific clinical trial from ClinicalTrials.gov. Returns eligibility criteria, study design, arms, outcomes, locations, and associated PubMed IDs.",
-    schema,
-    { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    {
+      description: "Get detailed information about a specific clinical trial from ClinicalTrials.gov. Returns eligibility criteria, study design, arms, outcomes, locations, and associated PubMed IDs.",
+      inputSchema: z.object(schema),
+      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    },
     async (params) => {
       try {
         const detail = await getTrialDetail(params.nctId);

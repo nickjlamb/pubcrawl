@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/server";
 import { searchByIndication, OpenFdaDrug } from "../lib/openfda.js";
 import { searchEmc, EmcSearchResult } from "../lib/emc.js";
 import { DrugApprovalEntry, IndicationSearchResult } from "../types.js";
@@ -56,11 +56,13 @@ const schema = {
 };
 
 export function registerSearchIndicationTool(server: McpServer): void {
-  server.tool(
+  server.registerTool(
     "search_by_indication",
-    "Find drugs approved for a medical condition. Searches US FDA labelling for the condition, then checks UK (eMC) availability for each drug found.",
-    schema,
-    { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    {
+      description: "Find drugs approved for a medical condition. Searches US FDA labelling for the condition, then checks UK (eMC) availability for each drug found.",
+      inputSchema: z.object(schema),
+      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    },
     async (params) => {
       try {
         // Step 1: Search OpenFDA for drugs with this indication

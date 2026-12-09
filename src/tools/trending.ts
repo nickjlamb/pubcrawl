@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/server";
 import { esearch, esummary } from "../lib/ncbi.js";
 import { formatSummaryArticle } from "../lib/pubmed-format.js";
 import { PubMedArticle } from "../types.js";
@@ -37,11 +37,13 @@ function formatDate(date: Date): string {
 }
 
 export function registerTrendingTool(server: McpServer): void {
-  server.tool(
+  server.registerTool(
     "trending_papers",
-    "Find recent/trending papers on a topic. Sorted by date, with optional filtering to high-impact journals. Retracted articles are flagged.",
-    schema,
-    { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    {
+      description: "Find recent/trending papers on a topic. Sorted by date, with optional filtering to high-impact journals. Retracted articles are flagged.",
+      inputSchema: z.object(schema),
+      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    },
     async (params) => {
       try {
         const now = new Date();

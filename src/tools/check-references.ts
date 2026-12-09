@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/server";
 import { cache, TTL } from "../lib/cache.js";
 import { efetch, esummary, pmidToPmcid } from "../lib/ncbi.js";
 import { getCrossrefWork, doiIsRegistered, searchCrossref } from "../lib/crossref.js";
@@ -283,11 +283,13 @@ const liveLookups: ReferenceLookups = {
 };
 
 export function registerCheckReferencesTool(server: McpServer): void {
-  server.tool(
+  server.registerTool(
     "check_references",
-    "Check the reference list of an open-access paper in PubMed Central. Looks up each reference's PMID and DOI and reports which resolve to a matching record, which carry a wrong identifier, and which match nothing (not_found). Also flags cited articles that PubMed marks as retracted. not_found is a prompt to check by hand, not proof of fabrication. References without a PMID or DOI are reported as not_checked. Only works for papers available in PMC.",
-    schema,
-    { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    {
+      description: "Check the reference list of an open-access paper in PubMed Central. Looks up each reference's PMID and DOI and reports which resolve to a matching record, which carry a wrong identifier, and which match nothing (not_found). Also flags cited articles that PubMed marks as retracted. not_found is a prompt to check by hand, not proof of fabrication. References without a PMID or DOI are reported as not_checked. Only works for papers available in PMC.",
+      inputSchema: z.object(schema),
+      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    },
     async (params) => {
       try {
         if (!params.pmid && !params.pmcid) {
