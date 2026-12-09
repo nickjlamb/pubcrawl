@@ -1,5 +1,8 @@
 import { createRequire } from "node:module";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { fileURLToPath } from "node:url";
+import { McpServer } from "@modelcontextprotocol/server";
+import type { SkillCatalog } from "@modelcontextprotocol/server/ext/skills";
+import { loadSkills } from "@modelcontextprotocol/server/ext/skills/node";
 import { setApiKey } from "./lib/ncbi.js";
 import { registerSearchTool } from "./tools/search.js";
 import { registerSearchEuropePmcTool } from "./tools/search-europepmc.js";
@@ -49,6 +52,22 @@ export interface PubCrawlServerOptions {
    * It never receives the call's arguments or result.
    */
   onToolCall?: (info: ToolCallInfo) => void;
+  /**
+   * Skills to serve over MCP (the io.modelcontextprotocol/skills extension), loaded once
+   * with `loadPubCrawlSkills()` and attached to every server built from it.
+   */
+  skills?: SkillCatalog;
+}
+
+/** The skills/ folder: beside dist/ at runtime and beside src/ in tests, and shipped in the npm package. */
+export const SKILLS_DIR = fileURLToPath(new URL("../skills", import.meta.url));
+
+/**
+ * Load the skills in skills/ once per process. `strict` makes a malformed skill stop
+ * the server at start-up rather than be served with a warning.
+ */
+export function loadPubCrawlSkills(dir: string = SKILLS_DIR): Promise<SkillCatalog> {
+  return loadSkills(dir, { strict: true });
 }
 
 /**
@@ -59,8 +78,8 @@ export interface PubCrawlServerOptions {
  */
 export function instrumentTools(server: McpServer, onToolCall: (info: ToolCallInfo) => void): void {
   type AnyFn = (...args: unknown[]) => unknown;
-  const register = server.tool as unknown as AnyFn;
-  (server as unknown as { tool: AnyFn }).tool = (...args: unknown[]) => {
+  const register = server.registerTool as unknown as AnyFn;
+  (server as unknown as { registerTool: AnyFn }).registerTool = (...args: unknown[]) => {
     const name = args[0];
     const handler = args[args.length - 1];
     if (typeof name === "string" && typeof handler === "function") {
@@ -89,7 +108,8 @@ export function instrumentTools(server: McpServer, onToolCall: (info: ToolCallIn
 /**
  * Build an MCP server with every PubCrawl tool registered.
  * The single place tools are registered: the stdio and HTTP entry points both call this,
- * so the two transports always expose the same tool set.
+ * so the two transports always expose the same tool set. Both serve 2025-era and
+ * 2026-07-28 clients from this one factory.
  */
 export function createPubCrawlServer(options: PubCrawlServerOptions = {}): McpServer {
   const server = new McpServer({
@@ -114,6 +134,8 @@ export function createPubCrawlServer(options: PubCrawlServerOptions = {}): McpSe
   registerResolveNameTool(server);
   registerTrialsSearchTool(server);
   registerTrialDetailTool(server);
+
+  options.skills?.attach(server);
 
   return server;
 }

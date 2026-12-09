@@ -22,10 +22,15 @@
  */
 import { VisitorCounter } from "./visitors.js";
 
+/** The protocol era a client opened with: `initialize` (2025) or `server/discover` (2026-07-28). */
+export type Era = "2025" | "2026-07-28";
+
 export interface InitializeEvent {
   message: string;
   level: "info";
+  /** One per client connection, whichever message opened it; the name is kept so log queries still work. */
   event: "initialize";
+  protocol: Era;
   client: string;
   clientVersion: string;
   day: string;
@@ -126,7 +131,7 @@ export class UsageCounter {
    * Count one connection. `address` is the visitor's normalised network address, or
    * null when unknown; it is used only to count distinct visitors and is not kept.
    */
-  record(name: unknown, version: unknown, address: string | null = null): InitializeEvent {
+  record(name: unknown, version: unknown, address: string | null = null, protocol: Era = "2025"): InitializeEvent {
     const day = this.rollDay();
     const client = sanitizeClientField(name);
     const clientVersion = sanitizeClientField(version);
@@ -138,6 +143,7 @@ export class UsageCounter {
       message: `mcp initialize client=${client}`,
       level: "info",
       event: "initialize",
+      protocol,
       client,
       clientVersion,
       day,

@@ -123,6 +123,15 @@ That's it. → [More examples](#-examples) · [API key & other options](#-config
 | `search_trials` | Search ClinicalTrials.gov for clinical trials. Filter by condition, intervention, recruitment status, and phase. Returns NCT IDs, sponsors, enrollment, and links. |
 | `get_trial` | Get full details for a clinical trial by NCT ID — eligibility criteria, study design, arms, primary/secondary outcomes, locations, and associated PubMed IDs. |
 
+### 🧭 Skills
+
+PubCrawl also serves skills over MCP (the `io.modelcontextprotocol/skills` extension): written workflows that tell the model how to use the tools for a whole task. Clients that support the extension load them from the server, so they update with each release and there is nothing separate to install. They are in [`skills/`](skills/).
+
+| Skill | What it does |
+|-------|-------------|
+| `check-claim-against-full-text` | Check whether a cited paper supports a claim against its PMC full text, as medical communications practice requires, with the abstract only as a labelled fallback and a check that PMC holds the published version. |
+| `verify-reference-list` | Run `check_references` and report its verdicts at the strength the tool gives them: retractions first, corrections for wrong identifiers, and `not_found` as a prompt to check by hand, never as fabrication. |
+
 ---
 
 ## 💬 Examples
@@ -295,7 +304,7 @@ PubCrawl needs outbound HTTPS to these hosts only, which is the complete list fo
 
 - **What leaves your environment:** the search terms, identifiers and drug names in each tool call are sent to the public source that answers it, from the table above. Nothing goes anywhere else, and PharmaTools.AI receives nothing.
 - **What is kept:** upstream responses are held in an in-memory cache (500 entries, up to 24 hours) to stay within the sources' rate limits. Nothing is written to disk, and the cache is gone when the instance stops.
-- **What is logged:** one line at startup and one at shutdown, plus one JSON line per new MCP connection with the client's self-reported name and version (e.g. `claude-ai`, `cursor`) and a running count for the UTC day and the number of distinct visitors so far that day, and one JSON line per tool call with the tool's name, whether it succeeded, found nothing or failed, how long it took and running counts for the UTC day. Queries, tool arguments, tool results and IP addresses are not logged or stored, and a tool call is not linked to a client or connection.
+- **What is logged:** one line at startup and one at shutdown, plus one JSON line per new MCP connection with the client's self-reported name and version (e.g. `claude-ai`, `cursor`), which protocol revision it opened with (`2025` or `2026-07-28`), and a running count for the UTC day and the number of distinct visitors so far that day, and one JSON line per tool call with the tool's name, whether it succeeded, found nothing or failed, how long it took and running counts for the UTC day. Queries, tool arguments, tool results and IP addresses are not logged or stored, and a tool call is not linked to a client or connection.
 - **How distinct visitors are counted:** when a connection opens, its network address (IPv6 reduced to its /64 network) is turned into a short keyed hash that is held in memory, and only the number of different hashes is logged. The key is random, never leaves the process, and is replaced at every UTC midnight and every restart, so a hash cannot be reversed, compared between days or compared between instances. The count is a floor, not a headcount: hosted clients such as the Claude apps connect from their provider's servers, and an office or VPN shares one address. Set `PUBCRAWL_USAGE_LOG=off` to turn both kinds of line off.
 - **Identification to NCBI and Crossref:** per NCBI's usage policy, E-utilities requests identify the tool as `pubcrawl` with the maintainer's contact address. Crossref requests carry the same address, as Crossref asks of well-behaved clients.
 - **No model in the path:** every tool is a deterministic API call and parse. Nothing is generated.

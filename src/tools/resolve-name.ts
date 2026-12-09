@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/server";
 import { resolveName, type ResolveResult } from "@pharmatools/drug-data";
 import { cache, TTL } from "../lib/cache.js";
 import { nothingFound } from "../lib/outcome.js";
@@ -30,11 +30,13 @@ export async function buildResolveResult(
 }
 
 export function registerResolveNameTool(server: McpServer): void {
-  server.tool(
+  server.registerTool(
     "resolve_drug_name",
-    "Convert a brand drug name to its generic name (or a generic to its US brand names), with drug class and common indications. Deterministic — sourced from RxNorm/openFDA, no AI.",
-    schema,
-    { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    {
+      description: "Convert a brand drug name to its generic name (or a generic to its US brand names), with drug class and common indications. Deterministic — sourced from RxNorm/openFDA, no AI.",
+      inputSchema: z.object(schema),
+      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    },
     async (params) => {
       try {
         const result = await buildResolveResult(params.drug);

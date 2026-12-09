@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/server";
 import { esearch, esummary } from "../lib/ncbi.js";
 import { formatSummaryArticle } from "../lib/pubmed-format.js";
 import { PubMedArticle } from "../types.js";
@@ -14,11 +14,13 @@ const schema = {
 };
 
 export function registerSearchTool(server: McpServer): void {
-  server.tool(
+  server.registerTool(
     "search_pubmed",
-    "Search PubMed for biomedical literature. Returns article summaries with PMIDs, titles, authors, journals, and DOIs. Retracted articles are flagged.",
-    schema,
-    { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    {
+      description: "Search PubMed for biomedical literature. Returns article summaries with PMIDs, titles, authors, journals, and DOIs. Retracted articles are flagged.",
+      inputSchema: z.object(schema),
+      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    },
     async (params) => {
       try {
         let term = params.query;

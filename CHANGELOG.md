@@ -7,9 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Moved to MCP TypeScript SDK v2 (`@modelcontextprotocol/server`, `client` and `node` 2.x, pinned). PubCrawl now serves both 2025-era clients (`initialize`) and 2026-07-28 clients (`server/discover`), over stdio and HTTP, from one server factory. Tools, their schemas and their results are unchanged; `toolspec.json` is identical.
+- The usage line for a new connection now has a `protocol` field (`2025` or `2026-07-28`). A 2026-07-28 client is counted on its `server/discover`; the event is still named `initialize`.
+- The HTTP server refuses request bodies over 4 MiB with 413.
+
 ### Added
 
-- Two skills in `skills/`, written to the Agent Skills format so they can be served over MCP once PubCrawl moves to the 2026-07-28 protocol: `check-claim-against-full-text` (verify a claim against a paper's PMC full text, with the abstract as a labelled fallback) and `verify-reference-list` (run `check_references` and report its verdicts without overstating them). They are not served yet.
+- The two skills in `skills/` are now served over MCP (the `io.modelcontextprotocol/skills` extension) to clients of either protocol revision.
+
+- Two skills in `skills/`, written to the Agent Skills format so they can be served over MCP once PubCrawl moves to the 2026-07-28 protocol: `check-claim-against-full-text` (verify a claim against a paper's PMC full text, with the abstract as a labelled fallback) and `verify-reference-list` (run `check_references` and report its verdicts without overstating them).
 
 ## [2.10.5] — 2026-11-29
 

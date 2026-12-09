@@ -80,7 +80,7 @@ import { registerCompareLabelsTool } from "../src/tools/compare-labels.js";
 describe("paging parameters accept numeric strings", () => {
   it("coerces \"12000\" and \"5988\" on all three label tools", () => {
     const schemas: Record<string, any> = {};
-    const fake = { tool: (name: string, _d: string, schema: any) => { schemas[name] = schema; } } as any;
+    const fake = { registerTool: (name: string, config: any) => { schemas[name] = config.inputSchema.shape; } } as any;
     registerSmpcTool(fake);
     registerUspiTool(fake);
     registerCompareLabelsTool(fake);

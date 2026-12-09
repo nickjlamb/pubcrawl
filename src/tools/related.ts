@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/server";
 import { elink, esummary } from "../lib/ncbi.js";
 import { formatSummaryArticle } from "../lib/pubmed-format.js";
 import { RelatedArticle } from "../types.js";
@@ -10,11 +10,13 @@ const schema = {
 };
 
 export function registerRelatedTool(server: McpServer): void {
-  server.tool(
+  server.registerTool(
     "find_related",
-    "Find related articles for a given PubMed article. Returns similar papers ranked by relevance score using PubMed's neighbor algorithm. Retracted articles are flagged.",
-    schema,
-    { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    {
+      description: "Find related articles for a given PubMed article. Returns similar papers ranked by relevance score using PubMed's neighbor algorithm. Retracted articles are flagged.",
+      inputSchema: z.object(schema),
+      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    },
     async (params) => {
       try {
         const linkResult = await elink({
