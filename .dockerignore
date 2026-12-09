@@ -12,4 +12,6 @@ assets
 docs
 tests
 *.md
+# SKILL.md files are served by the server; keep them in the build context.
+!skills/**
 *.html
