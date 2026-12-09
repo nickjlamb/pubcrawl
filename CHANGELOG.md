@@ -7,17 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.11.0] — 2026-12-09
+
 ### Changed
 
 - Moved to MCP TypeScript SDK v2 (`@modelcontextprotocol/server`, `client` and `node` 2.x, pinned). PubCrawl now serves both 2025-era clients (`initialize`) and 2026-07-28 clients (`server/discover`), over stdio and HTTP, from one server factory. Tools, their schemas and their results are unchanged; `toolspec.json` is identical.
 - The usage line for a new connection now has a `protocol` field (`2025` or `2026-07-28`). A 2026-07-28 client is counted on its `server/discover`; the event is still named `initialize`.
 - The HTTP server refuses request bodies over 4 MiB with 413.
+- The Docker image now includes `skills/`; the server will not start without it.
 
 ### Added
 
-- The two skills in `skills/` are now served over MCP (the `io.modelcontextprotocol/skills` extension) to clients of either protocol revision.
-
-- Two skills in `skills/`, written to the Agent Skills format so they can be served over MCP once PubCrawl moves to the 2026-07-28 protocol: `check-claim-against-full-text` (verify a claim against a paper's PMC full text, with the abstract as a labelled fallback) and `verify-reference-list` (run `check_references` and report its verdicts without overstating them).
+- Two skills, served over MCP (the `io.modelcontextprotocol/skills` extension) to clients of either protocol revision and shipped in `skills/`: `check-claim-against-full-text` (check a claim against a paper's PMC full text, with the abstract only as a labelled fallback and a check that PMC holds the published version) and `verify-reference-list` (run `check_references` and report its verdicts without overstating them). Clients that support the extension load them from the server; there is nothing separate to install.
 
 ## [2.10.5] — 2026-11-29
 
@@ -259,7 +260,8 @@ The `check_references` code in this release is the code the benchmark measured: 
 ### Added
 - Initial release: PubMed literature tools — `search_pubmed`, `get_abstract`, `get_full_text`, `find_related`, `format_citation`, and `trending_papers`.
 
-[Unreleased]: https://github.com/nickjlamb/pubcrawl/compare/v2.10.5...HEAD
+[Unreleased]: https://github.com/nickjlamb/pubcrawl/compare/v2.11.0...HEAD
+[2.11.0]: https://github.com/nickjlamb/pubcrawl/compare/v2.10.5...v2.11.0
 [2.10.5]: https://github.com/nickjlamb/pubcrawl/compare/v2.10.4...v2.10.5
 [2.10.4]: https://github.com/nickjlamb/pubcrawl/compare/v2.10.3...v2.10.4
 [2.10.3]: https://github.com/nickjlamb/pubcrawl/compare/v2.10.2...v2.10.3
