@@ -86,6 +86,8 @@ For **Claude Desktop**, edit `claude_desktop_config.json`:
 
 That's it. → [More examples](#-examples) · [API key & other options](#-configuration)
 
+If PubCrawl saves you a lookup, a ⭐ on this repo helps other people find it.
+
 ---
 
 ## 🧰 Tools
