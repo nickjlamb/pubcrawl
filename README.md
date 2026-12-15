@@ -19,6 +19,8 @@ _A peer-reviewed pub crawl through the literature — the label — and the tria
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-nickjlamb-pubcrawl-b322dbaa/badge.svg)](https://www.tensorblock.co/mcp/servers/github-nickjlamb-pubcrawl-b322dbaa)
+
 [Quick start](#-quick-start-60-seconds) · [Tools](#-tools) · [Skills](#-skills) · [Examples](#-examples) · [Architecture](#-architecture) · [Self-hosting](#-run-in-your-own-environment) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
 </div>
